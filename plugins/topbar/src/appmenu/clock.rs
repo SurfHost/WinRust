@@ -19,6 +19,7 @@ pub(crate) fn windows_ru(n: usize) -> String {
         Lang::Ko => "개 창",
         Lang::Fr => if n == 1 { "fenêtre" } else { "fenêtres" },
         Lang::De => "Fenster",
+        Lang::Nl => if n == 1 { "venster" } else { "vensters" },
         Lang::Es => if n == 1 { "ventana" } else { "ventanas" },
         Lang::Ru => match (n % 10, n % 100) {
             (1, x) if x != 11 => "окно",

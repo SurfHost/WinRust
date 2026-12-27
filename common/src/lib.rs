@@ -249,14 +249,15 @@ macro_rules! __lang {
     (uk) => { $crate::Lang::Uk };
     (ar) => { $crate::Lang::Ar };
     (pl) => { $crate::Lang::Pl };
+    (nl) => { $crate::Lang::Nl };
 }
 
 #[cfg(test)]
 mod tests {
     #[test]
     fn tests_run_in_russian() {
-        assert_eq!(t!("да", "yes", ar: "نعم", pl: "tak"), "да");
-        assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", pl: "{} szt.", 3), "3 шт");
+        assert_eq!(t!("да", "yes", ar: "نعم", pl: "tak", nl: "ja"), "да");
+        assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", pl: "{} szt.", nl: "{} st.", 3), "3 шт");
         assert_eq!(t!("да", "yes", ar: "نعم", ja: "はい", pt: "sim", zh: "是", uk: "так", pl: "tak"), "да");
         assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", ja: "{} 個", pt: "{} un.", zh: "{} 个", uk: "{} шт", pl: "{} szt.", 3), "3 шт");
     }
@@ -277,8 +278,12 @@ mod tests {
         assert_eq!(Lang::Ko.next(), Lang::Uk);
         assert_eq!(Lang::Uk.next(), Lang::Ar);
         assert_eq!(Lang::Ar.next(), Lang::Pl);
-        assert_eq!(Lang::Pl.next(), Lang::En);
+        assert_eq!(Lang::Pl.next(), Lang::Nl);
+        assert_eq!(Lang::Nl.next(), Lang::En);
         assert_eq!(Lang::parse("pl-PL"), Lang::Pl);
+        assert_eq!(Lang::parse("nl"), Lang::Nl);
+        assert_eq!(Lang::parse("nl-NL"), Lang::Nl);
+        assert_eq!(Lang::parse("nl_BE"), Lang::Nl);
         assert_eq!(Lang::parse("ar-SA"), Lang::Ar);
         assert_eq!(Lang::parse("ar"), Lang::Ar);
         assert_eq!(Lang::parse("uk-UA"), Lang::Uk);

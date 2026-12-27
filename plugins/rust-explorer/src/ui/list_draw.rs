@@ -56,6 +56,7 @@ pub(crate) fn items_text(k: usize) -> String {
         Lang::Fr => format!("{k} élément{}", if k == 1 { "" } else { "s" }),
         Lang::De => format!("{k} Element{}", if k == 1 { "" } else { "e" }),
         Lang::Es => format!("{k} elemento{}", if k == 1 { "" } else { "s" }),
+        Lang::Nl => format!("{k} item{}", if k == 1 { "" } else { "s" }),
         Lang::Pl => match (k, k % 10, k % 100) {
             (1, _, _) => format!("{k} element"),
             (_, 2..=4, x) if !(12..=14).contains(&x) => format!("{k} elementy"),

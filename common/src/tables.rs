@@ -1097,6 +1097,17 @@ pub fn text(l: Lang, en: &str) -> Option<&'static str> {
             "Terminal (Admin)" => "Terminal (administrator)",
             _ => return None,
         },
+        Lang::Nl => match en {
+            "WinRust Notepad" => "WinRust Kladblok",
+            "WinRust Calculator" => "WinRust Rekenmachine",
+            "WinRust Registry Editor" => "WinRust Register-editor",
+            "WinRust Event Viewer" => "WinRust Logboeken",
+            "WinRust Device Manager" => "WinRust Apparaatbeheer",
+            "WinRust Disk Management" => "WinRust Schijfbeheer",
+            "WinRust Player" => "WinRust Speler",
+            "WinRust Notifications" => "WinRust Meldingen",
+            _ => return None,
+        },
         Lang::Ar => match en {
             "Fast NTFS file search (Alt+Space). Replaces Windows Search: the WSearch service is disabled and SearchHost is blocked." => "بحث سريع عن ملفات NTFS (Alt+Space). يحل محل بحث Windows: خدمة WSearch معطّلة وSearchHost محظور.",
             "The Windows Search service (WSearch) will be DISABLED, SearchHost.exe blocked and the taskbar search box hidden: search in Start, Explorer and Outlook will stop working." => "ستُعطّل خدمة بحث Windows (WSearch)، ويُحظر SearchHost.exe ويُخفى مربع بحث شريط المهام: سيتوقف البحث في ابدأ وExplorer وOutlook عن العمل.",
