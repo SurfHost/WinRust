@@ -22,18 +22,24 @@ fn language_switch_activates_dutch() {
 fn isolated_switch() {
     let root = std::path::PathBuf::from(env::var_os("WINRUST_TEST_ROOT").unwrap());
     assert_eq!(Some(root.as_os_str()), env::var_os("ProgramData").as_deref());
-    for (tag, want) in [
-        ("en", Lang::En),
-        ("\u{feff}nl\r\n", Lang::Nl),
-        ("nl-NL", Lang::Nl),
-        ("nl_NL", Lang::Nl),
-        ("nl-BE", Lang::Nl),
-        ("invalid", Lang::En),
+    for (tag, want, label) in [
+        ("en", Lang::En, "Open search"),
+        ("\u{feff}nl\r\n", Lang::Nl, "Zoeken openen"),
+        ("nl-NL", Lang::Nl, "Zoeken openen"),
+        ("nl_NL", Lang::Nl, "Zoeken openen"),
+        ("nl-BE", Lang::Nl, "Zoeken openen"),
+        ("invalid", Lang::En, "Open search"),
     ] {
         fs::write(root.join("WinRust/lang.txt"), tag).unwrap();
         reload_lang();
         assert_eq!(lang(), want);
+        assert_eq!(Action::SearchOpen.label(), label);
         assert_eq!(Action::SearchOpen.id(), "search.open");
-        assert_eq!(tables::extra("WinRust Notepad", "WinRust Notepad"), if want == Lang::Nl { "WinRust Kladblok" } else { "WinRust Notepad" });
+        if want == Lang::Nl {
+            assert_eq!(tables::extra("Text file", "Text file"), "Tekstbestand");
+            assert_eq!(tables::extra("Media file", "Media file"), "Mediabestand");
+            assert_eq!(tables::extra("WinRust Notepad", "WinRust Notepad"), "WinRust Kladblok");
+            assert_eq!(tables::extra("File search", "File search"), "Bestanden zoeken");
+        }
     }
 }

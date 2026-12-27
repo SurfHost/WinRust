@@ -258,8 +258,8 @@ mod tests {
     fn tests_run_in_russian() {
         assert_eq!(t!("да", "yes", ar: "نعم", pl: "tak", nl: "ja"), "да");
         assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", pl: "{} szt.", nl: "{} st.", 3), "3 шт");
-        assert_eq!(t!("да", "yes", ar: "نعم", ja: "はい", pt: "sim", zh: "是", uk: "так", pl: "tak"), "да");
-        assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", ja: "{} 個", pt: "{} un.", zh: "{} 个", uk: "{} шт", pl: "{} szt.", 3), "3 шт");
+        assert_eq!(t!("да", "yes", ar: "نعم", ja: "はい", pt: "sim", zh: "是", uk: "так", pl: "tak", nl: "ja"), "да");
+        assert_eq!(tf!("{} шт", "{} pcs", ar: "{} قطعة", ja: "{} 個", pt: "{} un.", zh: "{} 个", uk: "{} шт", pl: "{} szt.", nl: "{} st.", 3), "3 шт");
     }
 
     #[test]
