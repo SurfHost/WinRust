@@ -27,7 +27,7 @@ pub(super) unsafe fn draw(v:&View,item:&DRAWITEMSTRUCT) {
         r.left+=v.px(28);
         r.right-=v.px(10);
         if !row.dir {
-            let size=if row.size>=1048576 {format!("{:.1} MiB",row.size as f64/1048576.0)}
+            let size=if row.size>=1048576 {winrust_common::num!(format!("{:.1} MiB",row.size as f64/1048576.0))}
                 else if row.size>=1024 {format!("{} KiB",row.size.div_ceil(1024))}else{format!("{} B",row.size)};
             label(dc,r,v.font,&size,p.dim,DT_RIGHT);
             r.right-=v.px(115);

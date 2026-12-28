@@ -15,10 +15,10 @@ pub fn size(bytes: u64) -> String {
     const MB: f64 = (1u64 << 20) as f64;
     const GB: f64 = 1024.0 * MB;
     let b = bytes as f64;
-    if b >= 1024.0 * GB { format!("{:.2} TB", b / (1024.0 * GB)) }
+    winrust_common::num!(if b >= 1024.0 * GB { format!("{:.2} TB", b / (1024.0 * GB)) }
     else if b >= GB { format!("{:.1} GB", b / GB) }
     else if b >= MB { format!("{:.1} MB", b / MB) }
-    else { format!("{} KB", bytes.div_ceil(1024)) }
+    else { format!("{} KB", bytes.div_ceil(1024)) })
 }
 
 /// "73%, on battery" / "100%, plugged in" / "No battery".

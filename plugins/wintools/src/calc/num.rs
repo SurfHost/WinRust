@@ -38,7 +38,7 @@ impl Num {
     /// What the programmer's operators take: a whole number of 64 bits, signed or not.
     pub fn bits(self) -> Option<i128> { self.whole.filter(|i| (i64::MIN as i128..=u64::MAX as i128).contains(i)) }
 
-    pub fn show(self) -> String { self.bits().map_or_else(|| show(self.v), |i| i.to_string()) }
+    pub fn show(self) -> String { self.bits().map_or_else(|| local(show(self.v)), |i| i.to_string()) }
 
     /// The result in the four bases; empty for fractions.
     pub fn bases(self) -> String {
@@ -59,6 +59,11 @@ fn rem(a: f64, b: f64) -> f64 {
 
 fn int(v: f64) -> Option<i64> {
     (v.fract() == 0.0 && v.abs() < 9e15).then_some(v as i64)
+}
+
+/// In Dutch the fraction follows a comma, where Windows reads it back as one.
+pub(super) fn local(s: String) -> String {
+    if winrust_common::numbers::decimal_comma() { winrust_common::num!(s) } else { s }
 }
 
 /// Whole numbers that `int` counts as exact keep every digit. Anything else gets 15 significant digits, so 0.1+0.2 reads as 0.3.

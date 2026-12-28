@@ -190,6 +190,15 @@ macro_rules! dot {
     };
 }
 
+/// `num!(string)`: a shown number like "1,234.5" the way the Dutch texts write it, "1.234,5". Other languages keep it.
+#[macro_export]
+macro_rules! num {
+    ($s:expr) => {{
+        let s: String = $s;
+        if $crate::lang!() == $crate::Lang::Nl { $crate::numbers::dutch(&s) } else { s }
+    }};
+}
+
 /// `t!("русский", "english", ar: "العربية", ja: "日本語", pt: "português", ..)`: a text in the current language. The named arms are
 /// optional, in any order; a language without its arm shows the English text.
 #[macro_export]

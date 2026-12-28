@@ -21,7 +21,7 @@ pub(super) fn os_name(product: &str, build: u32) -> String {
 }
 
 pub(super) fn gb(bytes: u64) -> String {
-    format!("{:.1} GB", bytes as f64 / (1u64 << 30) as f64)
+    winrust_common::num!(format!("{:.1} GB", bytes as f64 / (1u64 << 30) as f64))
 }
 
 /// The page a name or an ms-settings: address points at; the first page when nothing matches or the page is hidden.

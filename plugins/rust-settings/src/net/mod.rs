@@ -44,10 +44,10 @@ pub fn speed_text(bits_per_sec: u64) -> Option<String> {
 }
 
 fn bytes_text(b: u64) -> String {
-    match b as f64 / 1_048_576.0 {
+    winrust_common::num!(match b as f64 / 1_048_576.0 {
         m if m >= 1024.0 => format!("{:.1} GB", m / 1024.0),
         m => format!("{m:.1} MB"),
-    }
+    })
 }
 
 /// A link-local IPv4 address (169.254.x.x): the adapter is up but got no address from DHCP.

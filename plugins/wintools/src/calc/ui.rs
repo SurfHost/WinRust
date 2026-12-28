@@ -79,7 +79,7 @@ pub(super) fn closed(s: String) -> String {
 }
 
 pub(super) fn show_converted(category: usize, v: Option<Num>, from: usize, to: usize) -> String {
-    v.map(|v| convert(category, v.v, from, to)).filter(|r| r.is_finite()).map_or(String::new(), show)
+    v.map(|v| convert(category, v.v, from, to)).filter(|r| r.is_finite()).map_or(String::new(), |r| super::num::local(show(r)))
 }
 
 pub(super) fn update() {

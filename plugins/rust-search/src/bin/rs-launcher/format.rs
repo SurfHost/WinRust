@@ -10,7 +10,7 @@ pub(crate) fn size_text(b: u64) -> String {
         ..1_073_741_824 => (b as f64 / 1_048_576.0, "MB"),
         _ => (b as f64 / 1_073_741_824.0, "GB"),
     };
-    format!("{v:.1} {u}")
+    winrust_common::num!(format!("{v:.1} {u}"))
 }
 
 /// "3 файла", "3 files", "3 ファイル", "3 arquivos", "3 个文件": Russian needs three forms, the others one.

@@ -22,7 +22,7 @@ impl NetUnit {
 /// Format a transfer rate (bytes/sec) in the chosen unit, keeping width bounded for `sample`.
 pub(super) fn format_rate(bytes: u64, unit: NetUnit) -> String {
     let b = bytes as f64;
-    match unit {
+    winrust_common::num!(match unit {
         NetUnit::Auto => {
             if bytes < 1000 { format!("{bytes}B") }
             else if b < 1000.0 * 1024.0 { format!("{:.0}K", b / 1024.0) }
@@ -39,7 +39,7 @@ pub(super) fn format_rate(bytes: u64, unit: NetUnit) -> String {
             if mbps < 9.95 { format!("{mbps:.1}Mb/s") }
             else { format!("{:.0}Mb/s", mbps.min(9999.0)) }
         }
-    }
+    })
 }
 
 pub(super) type Octets = (std::time::Instant, u64, u64); // when, bytes in, bytes out

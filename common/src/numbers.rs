@@ -11,6 +11,11 @@ pub fn decimal_comma() -> bool {
     })
 }
 
+/// Swap the point and the comma: "1,234.5" to "1.234,5". `num!` does it where the texts are Dutch.
+pub fn dutch(s: &str) -> String {
+    s.chars().map(|c| match c { '.' => ',', ',' => '.', c => c }).collect()
+}
+
 /// Normalize decimal fractions to points, removing thousands separators. "1,000" alone can be either, there
 /// `decimal_comma` says which. In a decimal-comma locale, also accept dotted thousands before an explicit fraction.
 pub fn points(s: &str, decimal_comma: bool) -> String {
@@ -57,6 +62,14 @@ pub fn percent_term(t: &[char]) -> Option<(f64, usize)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dutch_swaps_the_point_and_the_comma() {
+        assert_eq!(dutch("3,572 MB"), "3.572 MB");
+        assert_eq!(dutch("12.4 GB"), "12,4 GB");
+        assert_eq!(dutch("512 B"), "512 B");
+        assert_eq!(crate::num!("1,234.5".to_string()), "1,234.5", "tests run in the Russian language");
+    }
 
     #[test]
     fn commas_between_thousands_and_before_a_fraction() {
