@@ -34,7 +34,7 @@ impl Sec {
             Sec::Wep { .. } => Err(t!("Ключ WEP: 5 или 13 символов (или 10/26 шестнадцатеричных)", "WEP key: 5 or 13 characters (or 10/26 hex digits)", ar: "مفتاح WEP: 5 أو 13 حرفًا (أو 10/26 من الأرقام الست عشرية)", ja: "WEP キー: 5 または 13 文字 (または 10/26 桁の 16 進数)", pt: "Chave WEP: 5 ou 13 caracteres (ou 10/26 dígitos hexadecimais)", zh: "WEP 密钥：5 或 13 个字符（或 10/26 位十六进制数字）", es: "Clave WEP: 5 o 13 caracteres (o 10/26 dígitos hexadecimales)", de: "WEP-Schlüssel: 5 oder 13 Zeichen (oder 10/26 Hexadezimalziffern)", fr: "Clé WEP : 5 ou 13 caractères (ou 10/26 chiffres hexadécimaux)", tr: "WEP anahtarı: 5 veya 13 karakter (ya da 10/26 onaltılık basamak)", tw: "WEP 金鑰：5 或 13 個字元（或 10/26 位十六進位數字）", uk: "Ключ WEP: 5 або 13 символів (або 10/26 шістнадцяткових цифр)", pl: "Klucz WEP: 5 lub 13 znaków (albo 10/26 cyfr szesnastkowych)", nl: "WEP-sleutel: 5 of 13 tekens (of 10/26 hexadecimale cijfers)").into()),
             Sec::Wpa { .. } | Sec::Wpa2 { .. } if hex(64) => Ok("networkKey"),
             _ if (8..=63).contains(&key.len()) => Ok("passPhrase"),
-            _ => Err(t!("Пароль: от 8 до 63 символов", "Password: 8 to 63 characters", ar: "كلمة المرور: من 8 إلى 63 حرفًا", ja: "パスワード: 8 ～ 63 文字", pt: "Senha: de 8 a 63 caracteres", zh: "密码：8 到 63 个字符", es: "Contraseña: de 8 a 63 caracteres", de: "Kennwort: 8 bis 63 Zeichen", fr: "Mot de passe : 8 à 63 caractères", tr: "Parola: 8-63 karakter", tw: "密碼：8 至 63 個字元", uk: "Пароль: від 8 до 63 символів", pl: "Hasło: od 8 do 63 znaków", nl: "Wachtwoord: 8 tot 63 tekens").into()),
+            _ => Err(t!("Пароль: от 8 до 63 символов", "Password: 8 to 63 characters", ar: "كلمة المرور: من 8 إلى 63 حرفًا", ja: "パスワード: 8 ～ 63 文字", pt: "Senha: de 8 a 63 caracteres", zh: "密码：8 到 63 个字符", es: "Contraseña: de 8 a 63 caracteres", de: "Kennwort: 8 bis 63 Zeichen", fr: "Mot de passe : 8 à 63 caractères", tr: "Parola: 8-63 karakter", tw: "密碼：8 至 63 個字元", uk: "Пароль: від 8 до 63 символів", pl: "Hasło: od 8 do 63 znaków", nl: "Wachtwoord: 8 tot en met 63 tekens").into()),
         }
     }
 }
@@ -61,7 +61,7 @@ pub(super) fn profile_xml(name: &str, raw: &[u8], sec: Sec, key: &str, key_type:
 /// fails, so a wrong password is not kept). Err: a text for the user.
 pub fn add_and_connect(ssid: &str, raw: &[u8], sec: Sec, key: &str, hidden: bool, iface: Option<&GUID>) -> Result<String, String> {
     let kt = sec.key_type(key)?;
-    let Some((c, guid)) = pick(iface) else { return Err(t!("Нет адаптера Wi-Fi", "No Wi-Fi adapter", ar: "لا يوجد محوّل Wi-Fi", ja: "Wi-Fi アダプターがありません", pt: "Sem adaptador Wi-Fi", zh: "没有 Wi-Fi 适配器", es: "No hay adaptador Wi-Fi", de: "Kein Wi-Fi-Adapter", fr: "Aucun adaptateur Wi-Fi", tr: "Wi-Fi bağdaştırıcısı yok", tw: "沒有 Wi-Fi 介面卡", uk: "Немає адаптера Wi-Fi", pl: "Brak karty Wi-Fi", nl: "Geen wifi-adapter").into()) };
+    let Some((c, guid)) = pick(iface) else { return Err(t!("Нет адаптера Wi-Fi", "No Wi-Fi adapter", ar: "لا يوجد محوّل Wi-Fi", ja: "Wi-Fi アダプターがありません", pt: "Sem adaptador Wi-Fi", zh: "没有 Wi-Fi 适配器", es: "No hay adaptador Wi-Fi", de: "Kein Wi-Fi-Adapter", fr: "Aucun adaptateur Wi-Fi", tr: "Wi-Fi bağdaştırıcısı yok", tw: "沒有 Wi-Fi 介面卡", uk: "Немає адаптера Wi-Fi", pl: "Brak karty Wi-Fi", nl: "Geen Wi-Fi-adapter").into()) };
     let mut xml = wide(&profile_xml(ssid, raw, sec, key, kt, hidden));
     let mut reason = 0u32;
     let rc = unsafe { WlanSetProfile(c.0, &guid, 0, xml.as_ptr(), null(), 1, null(), &mut reason) };
@@ -118,7 +118,7 @@ pub(super) fn eap_user_xml(user: &str, pass: &str) -> String {
 /// Saves an 802.1X profile with the user's credentials and starts connecting. Ok: the profile's name (deleted again if the
 /// connection fails, so wrong credentials are not kept).
 pub fn add_eap_and_connect(ssid: &str, raw: &[u8], auth: &str, user: &str, pass: &str, hidden: bool, iface: Option<&GUID>) -> Result<String, String> {
-    let Some((c, guid)) = pick(iface) else { return Err(t!("Нет адаптера Wi-Fi", "No Wi-Fi adapter", ar: "لا يوجد محوّل Wi-Fi", ja: "Wi-Fi アダプターがありません", pt: "Sem adaptador Wi-Fi", zh: "没有 Wi-Fi 适配器", es: "No hay adaptador Wi-Fi", de: "Kein Wi-Fi-Adapter", fr: "Aucun adaptateur Wi-Fi", tr: "Wi-Fi bağdaştırıcısı yok", tw: "沒有 Wi-Fi 介面卡", uk: "Немає адаптера Wi-Fi", pl: "Brak karty Wi-Fi", nl: "Geen wifi-adapter").into()) };
+    let Some((c, guid)) = pick(iface) else { return Err(t!("Нет адаптера Wi-Fi", "No Wi-Fi adapter", ar: "لا يوجد محوّل Wi-Fi", ja: "Wi-Fi アダプターがありません", pt: "Sem adaptador Wi-Fi", zh: "没有 Wi-Fi 适配器", es: "No hay adaptador Wi-Fi", de: "Kein Wi-Fi-Adapter", fr: "Aucun adaptateur Wi-Fi", tr: "Wi-Fi bağdaştırıcısı yok", tw: "沒有 Wi-Fi 介面卡", uk: "Немає адаптера Wi-Fi", pl: "Brak karty Wi-Fi", nl: "Geen Wi-Fi-adapter").into()) };
     let xml = wide(&eap_profile_xml(ssid, raw, auth, hidden));
     let mut reason = 0u32;
     let rc = unsafe { WlanSetProfile(c.0, &guid, 0, xml.as_ptr(), null(), 1, null(), &mut reason) };

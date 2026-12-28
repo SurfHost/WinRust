@@ -1,14 +1,14 @@
 //! View Bar Spotify, por jefimdev: o que esta tocando, dentro da barra do WinRust.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-mod app; mod backdrop; mod bars; mod clip; mod cover; mod customize; mod design; mod gfx; mod gpu; mod hotkeys; mod media; mod mirror; mod scene; mod settings; mod theme; mod title; mod volume; mod widget;
+mod app; mod backdrop; mod bars; mod clip; mod cover; mod customize; mod design; mod gfx; mod gpu; mod hotkeys; mod media; mod mirror; mod nl; mod scene; mod settings; mod theme; mod title; mod volume; mod widget;
 
 use std::{io::Write, sync::OnceLock};
 use windows::{Win32::{Globalization::GetUserDefaultUILanguage, System::Threading::*, UI::HiDpi::*}, core::*};
 
-/// Portugues quando o Windows esta em portugues; ingles no resto.
+/// Portugues ou holandes quando o Windows esta nessa lingua; ingles no resto.
 pub fn t<'a>(en: &'a str, pt: &'a str) -> &'a str {
-    static PT: OnceLock<bool> = OnceLock::new();
-    if *PT.get_or_init(|| unsafe { GetUserDefaultUILanguage() } & 0x3FF == 0x16) { pt } else { en }
+    static LANG: OnceLock<u16> = OnceLock::new();
+    match *LANG.get_or_init(|| unsafe { GetUserDefaultUILanguage() } & 0x3FF) { 0x16 => pt, 0x13 => nl::text(en).unwrap_or(en), _ => en }
 }
 
 /// errors.log ao lado do programa, no maximo uns 64 KB. So o lugar do erro, nunca nome de musica ou de pasta.

@@ -176,7 +176,7 @@ pub(in crate::clip) fn top_item_meta(act: TopAction) -> (&'static str, &'static 
         TopAction::Video(true) => ("\u{E714}", t!("Видео", "Video", ar: "الفيديو", ja: "動画", pt: "Vídeo", zh: "视频", cs: "Video", es: "Vídeo", de: "Video", fr: "Vidéo", tr: "Video", tw: "影片", ko: "동영상", uk: "Відео", pl: "Wideo", nl: "Video")),
         TopAction::Mode(Mode::Region) => ("\u{E7A8}", t!("Область", "Region", ar: "منطقة", tw: "區域", zh: "区域", es: "Región", uk: "Регіон", fr: "Zone", de: "Bereich", tr: "Bölge", pl: "Obszar", nl: "Gebied")),
         TopAction::Mode(Mode::Window) => ("\u{E737}", t!("Окно", "Window", ar: "نافذة", tw: "視窗", zh: "窗口", es: "Ventana", uk: "Вікно", fr: "Fenêtre", de: "Fenster", tr: "Pencere", pl: "Okno", nl: "Venster")),
-        TopAction::Mode(Mode::Full) => ("\u{E740}", t!("Весь", "Full", ar: "كامل", tw: "全螢幕", zh: "全屏", es: "Pantalla completa", uk: "Повний", fr: "Tout l’écran", de: "Vollbild", tr: "Tam ekran", pl: "Całość", nl: "Volledig")),
+        TopAction::Mode(Mode::Full) => ("\u{E740}", t!("Весь", "Full", ar: "كامل", tw: "全螢幕", zh: "全屏", es: "Pantalla completa", uk: "Повний", fr: "Tout l’écran", de: "Vollbild", tr: "Tam ekran", pl: "Całość", nl: "Alles")),
         TopAction::Close => ("\u{E8BB}", ""),
     }
 }
@@ -192,7 +192,7 @@ pub(in crate::clip) fn sel_item_meta(act: SelAction) -> (&'static str, &'static 
         SelAction::Group(ToolGroup::Shapes) => sel_item_meta(SelAction::Tool(Tool::Rect)),
         SelAction::Group(ToolGroup::Privacy) => sel_item_meta(SelAction::Tool(Tool::Blur)),
         SelAction::Tool(Tool::Pen) => ("\u{E76D}", t!("Перо", "Pen", ar: "قلم", tw: "畫筆", zh: "画笔", es: "Lápiz", uk: "Перо", ja: "ペン", pt: "Caneta", cs: "Pero", de: "Stift", fr: "Stylo", tr: "Kalem", ko: "펜", pl: "Pióro", nl: "Pen")),
-        SelAction::Tool(Tool::Rect) => ("\u{E739}", t!("Рамка", "Box", ar: "مربع", tw: "方框", zh: "矩形框", es: "Rectángulo", uk: "Рамка", ja: "四角形", pt: "Retângulo", cs: "Obdélník", de: "Rechteck", fr: "Rectangle", tr: "Dikdörtgen", ko: "사각형", pl: "Ramka", nl: "Vak")),
+        SelAction::Tool(Tool::Rect) => ("\u{E739}", t!("Рамка", "Box", ar: "مربع", tw: "方框", zh: "矩形框", es: "Rectángulo", uk: "Рамка", ja: "四角形", pt: "Retângulo", cs: "Obdélník", de: "Rechteck", fr: "Rectangle", tr: "Dikdörtgen", ko: "사각형", pl: "Ramka", nl: "Rechthoek")),
         SelAction::Tool(Tool::Ellipse) => ("\u{EA3A}", t!("Овал", "Ellipse", ar: "بيضاوي", zh: "椭圆", tw: "橢圓", ja: "楕円", pt: "Elipse", cs: "Elipsa", es: "Elipse", de: "Ellipse", fr: "Ellipse", tr: "Elips", ko: "타원", uk: "Овал", pl: "Elipsa", nl: "Ellips")),
         SelAction::Tool(Tool::Arrow) => ("\u{E72A}", t!("Стрелка", "Arrow", ar: "سهم", tw: "箭頭", zh: "箭头", es: "Flecha", uk: "Стрілка", ja: "矢印", pt: "Seta", cs: "Šipka", de: "Pfeil", fr: "Flèche", tr: "Ok", ko: "화살표", pl: "Strzałka", nl: "Pijl")),
         SelAction::Tool(Tool::Text) => ("\u{E8D2}", t!("Текст", "Text", ar: "النص", ja: "テキスト", pt: "Texto", zh: "文字", cs: "Text", es: "Texto", de: "Text", fr: "Texte", tr: "Metin", tw: "文字", ko: "텍스트", uk: "Текст", pl: "Tekst", nl: "Tekst")),
@@ -209,8 +209,8 @@ pub(in crate::clip) fn sel_item_meta(act: SelAction) -> (&'static str, &'static 
         SelAction::Clear => ("\u{E8BB}", ""),
         SelAction::Sound if sound_on() => ("\u{E767}", t!("Со звуком", "Sound on", ar: "الصوت يعمل", ja: "音声あり", pt: "Com som", zh: "有声音", cs: "Se zvukem", es: "Con sonido", de: "Mit Ton", fr: "Avec son", tr: "Sesli", tw: "有聲音", ko: "소리 켬", uk: "Зі звуком", pl: "Dźwięk wł.", nl: "Geluid aan")),
         SelAction::Sound => ("\u{E74F}", t!("Без звука", "Sound off", ar: "الصوت متوقف", ja: "音声なし", pt: "Sem som", zh: "无声音", cs: "Bez zvuku", es: "Sin sonido", de: "Ohne Ton", fr: "Sans son", tr: "Sessiz", tw: "無聲音", ko: "소리 끔", uk: "Звук вимкнено", pl: "Dźwięk wył.", nl: "Geluid uit")),
-        SelAction::Mic if mic_on() => ("\u{E720}", t!("С микрофоном", "Mic on", ar: "الميكروفون يعمل", ja: "マイクあり", pt: "Com microfone", zh: "麦克风开", cs: "S mikrofonem", es: "Con micrófono", de: "Mit Mikrofon", fr: "Avec micro", tr: "Mikrofonlu", tw: "麥克風開", ko: "마이크 켬", uk: "З мікрофоном", pl: "Mikr. wł.", nl: "Mic aan")),
-        SelAction::Mic => ("\u{EC54}", t!("Без микрофона", "Mic off", ar: "الميكروفون متوقف", ja: "マイクなし", pt: "Sem microfone", zh: "麦克风关", cs: "Bez mikrofonu", es: "Sin micrófono", de: "Ohne Mikrofon", fr: "Sans micro", tr: "Mikrofonsuz", tw: "麥克風關", ko: "마이크 끔", uk: "Без мікрофона", pl: "Mikr. wył.", nl: "Mic uit")),
+        SelAction::Mic if mic_on() => ("\u{E720}", t!("С микрофоном", "Mic on", ar: "الميكروفون يعمل", ja: "マイクあり", pt: "Com microfone", zh: "麦克风开", cs: "S mikrofonem", es: "Con micrófono", de: "Mit Mikrofon", fr: "Avec micro", tr: "Mikrofonlu", tw: "麥克風開", ko: "마이크 켬", uk: "З мікрофоном", pl: "Mikr. wł.", nl: "Microfoon aan")),
+        SelAction::Mic => ("\u{EC54}", t!("Без микрофона", "Mic off", ar: "الميكروفون متوقف", ja: "マイクなし", pt: "Sem microfone", zh: "麦克风关", cs: "Bez mikrofonu", es: "Sin micrófono", de: "Ohne Mikrofon", fr: "Sans micro", tr: "Mikrofonsuz", tw: "麥克風關", ko: "마이크 끔", uk: "Без мікрофона", pl: "Mikr. wył.", nl: "Microfoon uit")),
         SelAction::Record => ("\u{E7C8}", t!("Записать", "Record", ar: "تسجيل", ja: "録画", pt: "Gravar", zh: "录制", cs: "Nahrát", es: "Grabar", de: "Aufnehmen", fr: "Enregistrer", tr: "Kaydet", tw: "錄製", ko: "녹화", uk: "Записати", pl: "Nagraj", nl: "Opnemen")),
     }
 }

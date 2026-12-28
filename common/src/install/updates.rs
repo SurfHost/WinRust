@@ -69,11 +69,11 @@ pub fn parse_manifest_version(text: &str) -> Option<String> {
 
 /// What the updater logs and saves when there was nothing to replace.
 pub fn up_to_date(version: &str) -> String {
-    tf!("{}: всё актуально", "{}: up to date", ja: "{}: 最新です", pt: "{}: atualizado", zh: "{}：已是最新", es: "{}: al día", de: "{}: auf dem neuesten Stand", fr: "{} : à jour", tr: "{}: güncel", tw: "{}：已是最新版本", uk: "{}: усе актуально", pl: "{}: aktualne", nl: "{}: bijgewerkt", version)
+    tf!("{}: всё актуально", "{}: up to date", ja: "{}: 最新です", pt: "{}: atualizado", zh: "{}：已是最新", es: "{}: al día", de: "{}: auf dem neuesten Stand", fr: "{} : à jour", tr: "{}: güncel", tw: "{}：已是最新版本", uk: "{}: усе актуально", pl: "{}: aktualne", nl: "{}: up-to-date", version)
 }
 
 /// How `up_to_date` ends in each language: the saved note stays in the language of the moment it was written.
-const UP_TO_DATE: [&str; 11] = ["всё актуально", "up to date", "最新です", "atualizado", "已是最新", "al día", "auf dem neuesten Stand", "à jour", "güncel", "已是最新版本", "усе актуально"];
+const UP_TO_DATE: [&str; 12] = ["всё актуально", "up to date", "最新です", "atualizado", "已是最新", "al día", "auf dem neuesten Stand", "à jour", "güncel", "已是最新版本", "усе актуально", "up-to-date"];
 
 /// A saved update note or log line that says "nothing to update", in whatever language it was written.
 pub fn is_up_to_date(note: &str) -> bool {
@@ -197,7 +197,7 @@ pub fn friendly_update_error(raw: &str) -> String {
             fr: "Échec de la mise à jour : accès refusé. Approuvez la demande administrateur et réessayez.",
             tr: "Güncelleme başarısız: Erişim reddedildi. Yönetici iznini onaylayıp tekrar deneyin.",
             tw: "更新失敗：權限不足，請允許系統管理員提示後重試。",
-            ko: "업데이트 실패: 권한이 거부되었습니다. 관리자 권한 요청을 승인한 뒤 다시 시도하세요.", uk: "Помилка оновлення: немає прав доступу. Підтвердіть запит UAC і спробуйте ще раз.", pl: "Aktualizacja nie powiodła się: brak uprawnień. Zatwierdź monit administratora i spróbuj ponownie.", nl: "Update mislukt: toegang geweigerd. Keur de administratorprompt goed en probeer het opnieuw."
+            ko: "업데이트 실패: 권한이 거부되었습니다. 관리자 권한 요청을 승인한 뒤 다시 시도하세요.", uk: "Помилка оновлення: немає прав доступу. Підтвердіть запит UAC і спробуйте ще раз.", pl: "Aktualizacja nie powiodła się: brak uprawnień. Zatwierdź monit administratora i spróbuj ponownie.", nl: "Update mislukt: toegang geweigerd. Bevestig de vraag om administratorrechten en probeer het opnieuw."
         ).into();
     }
     if lower.contains("hash") || lower.contains("signature") || lower.contains("invalid sig") {

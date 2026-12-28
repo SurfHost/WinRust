@@ -136,7 +136,7 @@ pub(crate) fn wt_hover_desc(default_desc: &str) -> String {
         tr: "Seçili ({n} / 8): {list}. Listeyi değiştirmek için karttaki düğmeye veya dişliye tıklayın.",
         tw: "已選取（{n} / 8）：{list}。點選卡片上的按鈕或齒輪即可變更應用程式。",
         ko: "선택됨 ({n} / 8): {list}. 카드의 버튼이나 톱니바퀴를 클릭해 앱을 변경할 수 있습니다.",
-        uk: "Вибрано ({n} із 8): {list}. Натисніть кнопку або шестерню на картці, щоб змінити список.", pl: "Wybrano ({n} z 8): {list}. Kliknij pigułkę lub koło zębate na karcie, aby zmienić aplikacje.", nl: "Geselecteerd ({n} van 8): {list}. Klik op de pil of het tandwiel op de kaart om de apps te wijzigen."
+        uk: "Вибрано ({n} із 8): {list}. Натисніть кнопку або шестерню на картці, щоб змінити список.", pl: "Wybrano ({n} z 8): {list}. Kliknij pigułkę lub koło zębate na karcie, aby zmienić aplikacje.", nl: "Geselecteerd ({n} van 8): {list}. Klik op de knop of het tandwiel op de kaart om de apps te wijzigen."
     )
 }
 

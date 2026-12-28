@@ -114,7 +114,7 @@ pub(super) fn notify_body(ver: &str) -> &'static str {
         fr: "Mettez à jour vos composants WinRust installés quand vous êtes prêt.",
         tr: "Hazır olduğunuzda kurulu WinRust bileşenlerini güncelleyin.",
         tw: "準備好後即可更新已安裝的 WinRust 元件。",
-        ko: "준비가 되면 설치된 WinRust 구성 요소를 업데이트하세요.", uk: "Натисніть «Оновити», щоб оновити встановлені компоненти.", pl: "Zaktualizuj zainstalowane składniki WinRust w dogodnym momencie.", nl: "Werk je geïnstalleerde WinRust-onderdelen bij wanneer het jou uitkomt."
+        ko: "준비가 되면 설치된 WinRust 구성 요소를 업데이트하세요.", uk: "Натисніть «Оновити», щоб оновити встановлені компоненти.", pl: "Zaktualizuj zainstalowane składniki WinRust w dogodnym momencie.", nl: "Werk je geïnstalleerde WinRust-onderdelen bij wanneer het je uitkomt."
     )
 }
 
@@ -124,7 +124,7 @@ pub(super) fn label_not_now() -> &'static str {
 
 pub(super) fn label_update_now(ver: &str) -> &'static str {
     if installed(ver) {
-        return t!("Перезапустить…", "Restart…", ar: "إعادة التشغيل…", ja: "再起動…", pt: "Reiniciar…", zh: "重启…", es: "Reiniciar…", de: "Neu starten…", fr: "Redémarrer…", tr: "Yeniden başlat…", tw: "重新啟動…", ko: "다시 시작…", uk: "Перезапустити…", pl: "Uruchom ponownie…", nl: "Opnieuw starten…");
+        return t!("Перезапустить…", "Restart…", ar: "إعادة التشغيل…", ja: "再起動…", pt: "Reiniciar…", zh: "重启…", es: "Reiniciar…", de: "Neu starten…", fr: "Redémarrer…", tr: "Yeniden başlat…", tw: "重新啟動…", ko: "다시 시작…", uk: "Перезапустити…", pl: "Uruchom ponownie…", nl: "Herstarten…");
     }
     t!("Обновить", "Update now", ar: "التحديث الآن", ja: "今すぐ更新", pt: "Atualizar", zh: "立即更新", es: "Actualizar", de: "Jetzt aktualisieren", fr: "Mettre à jour", tr: "Şimdi güncelle", tw: "立即更新", ko: "지금 업데이트", uk: "Оновити", pl: "Zaktualizuj teraz", nl: "Nu bijwerken")
 }

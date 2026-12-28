@@ -61,16 +61,16 @@ pub(crate) fn search_hint(scope: SearchScope, dir: &Path) -> String {
         SearchScope::Folder => {
             let name = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
             if name.is_empty() {
-                t!("Поиск в этой папке", "Search in this folder", ar: "البحث في هذا المجلد", ja: "このフォルダー内を検索", pt: "Pesquisar nesta pasta", zh: "在此文件夹中搜索", es: "Buscar en esta carpeta", de: "In diesem Ordner suchen", fr: "Rechercher dans ce dossier", tr: "Bu klasörde ara", tw: "在此資料夾中搜尋", ko: "이 폴더에서 검색", uk: "Пошук у цій теці", pl: "Szukaj w tym folderze", nl: "In deze map zoeken").into()
+                t!("Поиск в этой папке", "Search in this folder", ar: "البحث في هذا المجلد", ja: "このフォルダー内を検索", pt: "Pesquisar nesta pasta", zh: "在此文件夹中搜索", es: "Buscar en esta carpeta", de: "In diesem Ordner suchen", fr: "Rechercher dans ce dossier", tr: "Bu klasörde ara", tw: "在此資料夾中搜尋", ko: "이 폴더에서 검색", uk: "Пошук у цій теці", pl: "Szukaj w tym folderze", nl: "Zoeken in deze map").into()
             } else {
                 tf!("Поиск в «{}»", "Search in {}", ar: "البحث في {}", ja: "{} 内を検索", pt: "Pesquisar em {}", zh: "在 {} 中搜索", es: "Buscar en {}", de: "In {} suchen", fr: "Rechercher dans {}", tr: "{} içinde ara", tw: "在 {} 中搜尋", ko: "{}에서 검색", uk: "Пошук у «{}»", pl: "Szukaj w {}", nl: "Zoeken in {}", name)
             }
         }
         SearchScope::Drive => match drive_of(dir) {
             Some(d) => tf!("Поиск на диске {}:", "Search on {}:", ar: "البحث في {}:", ja: "{}: を検索", pt: "Pesquisar em {}:", zh: "在 {}: 中搜索", es: "Buscar en {}:", de: "Auf {}: suchen", fr: "Rechercher sur {} :", tr: "{}: üzerinde ara", tw: "在 {}: 中搜尋", ko: "{}:에서 검색", uk: "Пошук на диску {}:", pl: "Szukaj na {}:", nl: "Zoeken op {}:", d),
-            None => t!("Поиск на этом диске", "Search on this drive", ar: "البحث في محرك الأقراص هذا", ja: "このドライブを検索", pt: "Pesquisar nesta unidade", zh: "在此驱动器中搜索", es: "Buscar en esta unidad", de: "Auf diesem Laufwerk suchen", fr: "Rechercher sur ce lecteur", tr: "Bu sürücüde ara", tw: "在此磁碟機中搜尋", ko: "이 드라이브에서 검색", uk: "Пошук на цьому диску", pl: "Szukaj na tym dysku", nl: "Op dit station zoeken").into(),
+            None => t!("Поиск на этом диске", "Search on this drive", ar: "البحث في محرك الأقراص هذا", ja: "このドライブを検索", pt: "Pesquisar nesta unidade", zh: "在此驱动器中搜索", es: "Buscar en esta unidad", de: "Auf diesem Laufwerk suchen", fr: "Rechercher sur ce lecteur", tr: "Bu sürücüde ara", tw: "在此磁碟機中搜尋", ko: "이 드라이브에서 검색", uk: "Пошук на цьому диску", pl: "Szukaj na tym dysku", nl: "Zoeken op dit station").into(),
         },
-        SearchScope::All => t!("Поиск файлов на всех дисках", "Search files on every drive", ar: "البحث عن الملفات في كل محرك أقراص", ja: "すべてのドライブのファイルを検索", pt: "Pesquisar arquivos em todas as unidades", zh: "在所有驱动器中搜索文件", es: "Buscar archivos en todas las unidades", de: "Dateien auf allen Laufwerken suchen", fr: "Rechercher des fichiers sur tous les lecteurs", tr: "Tüm sürücülerde dosya ara", tw: "在所有磁碟機中搜尋檔案", ko: "모든 드라이브에서 파일 검색", uk: "Пошук файлів на всіх дисках", pl: "Szukaj plików na wszystkich dyskach", nl: "Bestanden op alle stations zoeken").into(),
+        SearchScope::All => t!("Поиск файлов на всех дисках", "Search files on every drive", ar: "البحث عن الملفات في كل محرك أقراص", ja: "すべてのドライブのファイルを検索", pt: "Pesquisar arquivos em todas as unidades", zh: "在所有驱动器中搜索文件", es: "Buscar archivos en todas las unidades", de: "Dateien auf allen Laufwerken suchen", fr: "Rechercher des fichiers sur tous les lecteurs", tr: "Tüm sürücülerde dosya ara", tw: "在所有磁碟機中搜尋檔案", ko: "모든 드라이브에서 파일 검색", uk: "Пошук файлів на всіх дисках", pl: "Szukaj plików na wszystkich dyskach", nl: "Bestanden zoeken op alle stations").into(),
     }
 }
 

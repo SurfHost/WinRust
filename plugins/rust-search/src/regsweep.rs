@@ -40,7 +40,7 @@ impl Hit {
                 format!("{r}\\{}  \u{00B7}  {name}", self.key)
             }
             None => {
-                let label = winrust_common::t!("(весь раздел)", "(whole entry)", ar: "(الإدخال كاملًا)", zh: "（整个项）", tw: "（整個機碼）", ja: "（キー全体）", pt: "(chave inteira)", cs: "(celý klíč)", es: "(clave completa)", de: "(gesamter Schlüssel)", fr: "(clé entière)", tr: "(anahtarın tamamı)", ko: "(키 전체)", uk: "(увесь розділ)", pl: "(cały wpis)", nl: "(hele vermelding)");
+                let label = winrust_common::t!("(весь раздел)", "(whole entry)", ar: "(الإدخال كاملًا)", zh: "（整个项）", tw: "（整個機碼）", ja: "（キー全体）", pt: "(chave inteira)", cs: "(celý klíč)", es: "(clave completa)", de: "(gesamter Schlüssel)", fr: "(clé entière)", tr: "(anahtarın tamamı)", ko: "(키 전체)", uk: "(увесь розділ)", pl: "(cały wpis)", nl: "(hele sleutel)");
                 format!("{r}\\{}  {label}", self.key)
             }
         }

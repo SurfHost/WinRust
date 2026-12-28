@@ -185,7 +185,7 @@ pub(crate) fn run_action(hwnd: HWND, id: u8) -> Option<String> {
             let n = (1..).find(|&k| !list.iter().any(|t| t.name == format!("Look {k}"))).unwrap_or(1);
             list.push(st::Theme::current(&format!("Look {n}")));
             st::save_themes(&list);
-            Some(tf!("Вид сохранён: Look {}", "Saved look: Look {}", ar: "المظهر المحفوظ: المظهر {}", zh: "已保存外观：Look {}", tw: "已儲存外觀：Look {}", es: "Aspecto guardado: Look {}", ja: "外観を保存しました: Look {}", pt: "Aparência salva: Look {}", uk: "Вигляд збережено: Look {}", fr: "Apparence enregistrée : Apparence {}", de: "Design gespeichert: Design {}", tr: "Görünüm kaydedildi: Görünüm {}", pl: "Zapisano wygląd: Wygląd {}", nl: "Uiterlijk opgeslagen: Uiterlijk {}", n))
+            Some(tf!("Вид сохранён: Look {}", "Saved look: Look {}", ar: "المظهر المحفوظ: المظهر {}", zh: "已保存外观：Look {}", tw: "已儲存外觀：Look {}", es: "Aspecto guardado: Look {}", ja: "外観を保存しました: Look {}", pt: "Aparência salva: Look {}", uk: "Вигляд збережено: Look {}", fr: "Apparence enregistrée : Apparence {}", de: "Design gespeichert: Design {}", tr: "Görünüm kaydedildi: Görünüm {}", pl: "Zapisano wygląd: Wygląd {}", nl: "Uiterlijk opgeslagen: Look {}", n))
         }
         6 => {
             if let Some(d) = appdata_dir() {
@@ -211,10 +211,10 @@ pub(crate) fn run_action(hwnd: HWND, id: u8) -> Option<String> {
             st::reset_all();
             if !super::enhancements::reset() {
                 reload_topbar(0);
-                return Some(t!("Не удалось сбросить часть модификаций", "Some enhancements could not be reset", es: "No se pudieron restablecer algunas mejoras", ar: "تعذّرت إعادة تعيين بعض التحسينات", tw: "部分增強功能無法重設", fr: "Certaines améliorations n’ont pas pu être réinitialisées", de: "Einige Erweiterungen konnten nicht zurückgesetzt werden", tr: "Bazı iyileştirmeler sıfırlanamadı", pl: "Nie udało się zresetować niektórych ulepszeń", nl: "Sommige verbeteringen konden niet worden hersteld").into());
+                return Some(t!("Не удалось сбросить часть модификаций", "Some enhancements could not be reset", es: "No se pudieron restablecer algunas mejoras", ar: "تعذّرت إعادة تعيين بعض التحسينات", tw: "部分增強功能無法重設", fr: "Certaines améliorations n’ont pas pu être réinitialisées", de: "Einige Erweiterungen konnten nicht zurückgesetzt werden", tr: "Bazı iyileştirmeler sıfırlanamadı", pl: "Nie udało się zresetować niektórych ulepszeń", nl: "Sommige verbeteringen konden niet worden teruggezet").into());
             }
             reload_topbar(0);
-            Some(t!("Настройки панели сброшены", "Topbar settings reset to defaults", ar: "أُعيد تعيين إعدادات Topbar إلى الافتراضيات", zh: "任务栏设置已恢复默认", tw: "工作列設定已恢復預設", es: "Configuración restablecida", ja: "設定を既定値に戻しました", pt: "Configurações restauradas", uk: "Налаштування панелі скинуто", fr: "Réglages de Topbar réinitialisés", de: "Topbar-Einstellungen zurückgesetzt", tr: "Topbar ayarları varsayılana döndürüldü", pl: "Przywrócono domyślne ustawienia paska", nl: "Instellingen van topbar teruggezet op standaard").into())
+            Some(t!("Настройки панели сброшены", "Topbar settings reset to defaults", ar: "أُعيد تعيين إعدادات Topbar إلى الافتراضيات", zh: "任务栏设置已恢复默认", tw: "工作列設定已恢復預設", es: "Configuración restablecida", ja: "設定を既定値に戻しました", pt: "Configurações restauradas", uk: "Налаштування панелі скинуто", fr: "Réglages de Topbar réinitialisés", de: "Topbar-Einstellungen zurückgesetzt", tr: "Topbar ayarları varsayılana döndürüldü", pl: "Przywrócono domyślne ustawienia paska", nl: "Topbar-instellingen teruggezet op standaard").into())
         }
         10..=25 => {
             if let Some(th) = st::themes().get((id - 10) as usize) {

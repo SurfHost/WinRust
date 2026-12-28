@@ -68,7 +68,7 @@ pub(super) fn fetch(url: &str, until: Instant) -> Result<(String, Vec<u8>), Stri
         match h.number(HTTP_QUERY_STATUS_CODE).ok_or_else(not_opened)? {
             200 => return Ok((url, read(&h, until)?)),
             301 | 302 | 303 | 307 | 308 => url = h.location().and_then(|to| follow(&url, &to)).ok_or_else(not_opened)?,
-            code => return Err(tf!("Сервер ответил {}", "The server answered {}", ar: "ردّ الخادم: {}", ja: "サーバーの応答: {}", pt: "O servidor respondeu {}", zh: "服务器返回 {}", es: "El servidor respondió {}", de: "Der Server antwortete {}", fr: "Le serveur a répondu {}", tr: "Sunucunun yanıtı: {}", tw: "伺服器回應 {}", ko: "서버 응답: {}", uk: "Сервер відповів {}", pl: "Serwer odpowiedział {}", nl: "De server antwoordde {}", code)),
+            code => return Err(tf!("Сервер ответил {}", "The server answered {}", ar: "ردّ الخادم: {}", ja: "サーバーの応答: {}", pt: "O servidor respondeu {}", zh: "服务器返回 {}", es: "El servidor respondió {}", de: "Der Server antwortete {}", fr: "Le serveur a répondu {}", tr: "Sunucunun yanıtı: {}", tw: "伺服器回應 {}", ko: "서버 응답: {}", uk: "Сервер відповів {}", pl: "Serwer odpowiedział {}", nl: "De server antwoordde met {}", code)),
         }
     }
     Err(not_opened())

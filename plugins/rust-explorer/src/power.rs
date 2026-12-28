@@ -49,7 +49,7 @@ unsafe extern "system" fn on_event(h: HWND, event: u32, _: WPARAM, _: LPARAM, _:
 /// Shows the box and waits. Ok(None): cancelled.
 fn show() -> Result<Option<Action>, String> {
     let title = t!("Завершение работы Windows", "Shut Down Windows", ar: "إيقاف تشغيل Windows", ja: "Windows のシャットダウン", pt: "Desligar o Windows", zh: "关闭 Windows", es: "Apagar Windows", de: "Windows herunterfahren", fr: "Arrêter Windows", tr: "Windows'u Kapat", tw: "關閉 Windows", uk: "Завершення роботи Windows", pl: "Zamykanie systemu Windows", nl: "Windows afsluiten");
-    let heading = t!("Что должен сделать компьютер?", "What do you want the computer to do?", ar: "ماذا تريد أن يفعل الكمبيوتر؟", ja: "コンピューターの操作を選んでください", pt: "O que você deseja que o computador faça?", zh: "希望计算机做什么？", es: "¿Qué quieres que haga el equipo?", de: "Was soll der Computer tun?", fr: "Que voulez-vous faire avec l’ordinateur ?", tr: "Bilgisayar ne yapsın?", tw: "您要電腦執行什麼動作？", uk: "Що має зробити комп'ютер?", pl: "Co komputer ma zrobić?", nl: "Wat wil je dat de computer doet?");
+    let heading = t!("Что должен сделать компьютер?", "What do you want the computer to do?", ar: "ماذا تريد أن يفعل الكمبيوتر؟", ja: "コンピューターの操作を選んでください", pt: "O que você deseja que o computador faça?", zh: "希望计算机做什么？", es: "¿Qué quieres que haga el equipo?", de: "Was soll der Computer tun?", fr: "Que voulez-vous faire avec l’ordinateur ?", tr: "Bilgisayar ne yapsın?", tw: "您要電腦執行什麼動作？", uk: "Що має зробити комп'ютер?", pl: "Co komputer ma zrobić?", nl: "Wat moet de computer doen?");
     let (picked, _) = choose(ptr::null_mut(), title, heading, "", &ACTIONS.map(label), None, Some(on_event))?;
     Ok(action_of(picked))
 }

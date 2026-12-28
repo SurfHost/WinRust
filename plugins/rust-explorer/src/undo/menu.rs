@@ -8,7 +8,7 @@ pub(crate) const REDO: usize = 29;
 
 fn name(action: &UndoAction) -> &'static str {
     match action {
-        UndoAction::Rename { .. } | UndoAction::Renames(_) => t!("переименование", "rename", ja: "名前の変更", pt: "renomeação", zh: "重命名", cs: "přejmenování", es: "cambio de nombre", de: "Umbenennen", fr: "renommage", tr: "yeniden adlandırma", tw: "重新命名", ko: "이름 바꾸기", uk: "перейменування", pl: "zmiana nazwy", nl: "Naamswijziging"),
+        UndoAction::Rename { .. } | UndoAction::Renames(_) => t!("переименование", "rename", ja: "名前の変更", pt: "renomeação", zh: "重命名", cs: "přejmenování", es: "cambio de nombre", de: "Umbenennen", fr: "renommage", tr: "yeniden adlandırma", tw: "重新命名", ko: "이름 바꾸기", uk: "перейменування", pl: "zmiana nazwy", nl: "Naam wijzigen"),
         UndoAction::Recycle(_) => t!("удаление", "delete", ja: "削除", pt: "exclusão", zh: "删除", cs: "odstranění", es: "eliminación", de: "Löschen", fr: "suppression", tr: "silme", tw: "刪除", ko: "삭제", uk: "видалення", pl: "usunięcie", nl: "Verwijderen"),
         UndoAction::Created { .. } => t!("создание", "new item", ja: "新規作成", pt: "criação", zh: "新建", cs: "vytvoření", es: "creación", de: "Erstellen", fr: "création", tr: "oluşturma", tw: "新增", ko: "새로 만들기", uk: "створення", pl: "nowy element", nl: "Nieuw item"),
         UndoAction::Move(_) => t!("перемещение", "move", ja: "移動", pt: "movimentação", zh: "移动", cs: "přesunutí", es: "movimiento", de: "Verschieben", fr: "déplacement", tr: "taşıma", tw: "移動", ko: "이동", uk: "переміщення", pl: "przeniesienie", nl: "Verplaatsen"),

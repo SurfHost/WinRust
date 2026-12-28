@@ -112,7 +112,7 @@ pub(crate) unsafe fn paint(mem: HDC, a: &App, t: &Theme, cw: i32, ch: i32, scrol
                         glass::fill_rounded_on(g, r, t.fg, 0.07 * lit, rd(16));
                         let text = d.cur.map_or("?".into(), |c| {
                             let best = d.best == Some((c.w, c.h));
-                            format!("{} × {}{}", c.w, c.h, if best { t!(" (рекомендуется)", " (Recommended)", ar: " (موصى به)", ja: " (推奨)", pt: " (recomendada)", zh: "（推荐）", cs: " (doporučeno)", es: " (recomendada)", de: " (empfohlen)", fr: " (recommandée)", tr: " (önerilen)", tw: "（建議）", ko: " (권장)", uk: " (рекомендовано)", pl: " (zalecane)", nl: " (Aanbevolen)") } else { "" })
+                            format!("{} × {}{}", c.w, c.h, if best { t!(" (рекомендуется)", " (Recommended)", ar: " (موصى به)", ja: " (推奨)", pt: " (recomendada)", zh: "（推荐）", cs: " (doporučeno)", es: " (recomendada)", de: " (empfohlen)", fr: " (recommandée)", tr: " (önerilen)", tw: "（建議）", ko: " (권장)", uk: " (рекомендовано)", pl: " (zalecane)", nl: " (aanbevolen)") } else { "" })
                         });
                         ink.body(13.5, &text, RECT { right: box_text.right - p(18), ..box_text }, t.fg, DT_LEFT);
                         ink.icon(11.0, "\u{E70D}", box_text, t.dim, DT_RIGHT);

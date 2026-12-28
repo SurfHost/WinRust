@@ -120,7 +120,7 @@ fn is_start_pin_candidate(path: &Path) -> bool {
 
 fn start_pin_label(path: &Path) -> &'static str {
     if start_pins::is_pinned(path) {
-        t!("Открепить от меню «Пуск»", "Unpin from Start", ar: "إلغاء التثبيت من قائمة ابدأ", ja: "スタートからピン留めを解除", pt: "Desafixar do Iniciar", zh: "从开始菜单取消固定", es: "Desanclar de Inicio", de: "Vom Start lösen", fr: "Désépingler de Démarrer", tr: "Başlat'tan kaldır", tw: "從開始選單取消釘選", uk: "Відкріпити від «Пуску»", pl: "Odepnij od Start", nl: "Losmaken van Start")
+        t!("Открепить от меню «Пуск»", "Unpin from Start", ar: "إلغاء التثبيت من قائمة ابدأ", ja: "スタートからピン留めを解除", pt: "Desafixar do Iniciar", zh: "从开始菜单取消固定", es: "Desanclar de Inicio", de: "Vom Start lösen", fr: "Désépingler de Démarrer", tr: "Başlat'tan kaldır", tw: "從開始選單取消釘選", uk: "Відкріпити від «Пуску»", pl: "Odepnij od Start", nl: "Van Start losmaken")
     } else {
         t!("Закрепить в меню «Пуск»", "Pin to Start", ar: "التثبيت في قائمة ابدأ", ja: "スタートにピン留め", pt: "Fixar no Iniciar", zh: "固定到开始菜单", es: "Anclar a Inicio", de: "An Start anheften", fr: "Épingler à Démarrer", tr: "Başlat'a sabitle", tw: "釘選到開始選單", uk: "Закріпити в «Пуску»", pl: "Przypnij do Start", nl: "Aan Start vastmaken")
     }

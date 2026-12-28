@@ -187,7 +187,7 @@ pub(super) fn resize(h: HWND) {
 pub(super) fn create(h: HWND) {
     let row = selected(list_h());
     let Some(n) = HEADS.with_borrow(|v| v.iter().find(|d| Some(d.0) == row).map(|d| d.1)) else {
-        return info(h, t!("Выберите строку диска", "Select a disk line", ar: "تحديد سطر قرص", zh: "请选择磁盘所在的行", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Seleccione una línea de disco", fr: "Sélectionnez la ligne d’un disque", de: "Wählen Sie die Zeile eines Datenträgers aus", tr: "Bir disk satırı seç", pl: "Wybierz wiersz dysku", nl: "Selecteer een schijfregel"));
+        return info(h, t!("Выберите строку диска", "Select a disk line", ar: "تحديد سطر قرص", zh: "请选择磁盘所在的行", tw: "請選擇磁碟列", uk: "Виберіть рядок диска", es: "Seleccione una línea de disco", fr: "Sélectionnez la ligne d’un disque", de: "Wählen Sie die Zeile eines Datenträgers aus", tr: "Bir disk satırı seç", pl: "Wybierz wiersz dysku", nl: "Selecteer de rij van een schijf"));
     };
     let Some(s) = prompt(h, t!("Размер в гигабайтах (пусто — всё свободное)", "Size in gigabytes (empty = all free space)", ar: "الحجم بالغيغابايت (فارغ = كل المساحة الحرة)", zh: "大小 (GB，留空则使用全部可用空间)", tw: "大小 (GB，留空代表使用全部可用空間)", uk: "Розмір у гігабайтах (порожньо — усе вільне)", es: "Tamaño en gigabytes (vacío = todo el espacio libre)", fr: "Taille en gigaoctets (vide = tout l’espace libre)", de: "Größe in Gigabyte (leer = gesamter freier Platz)", tr: "Gigabayt olarak boyut (boş = tüm boş alan)", pl: "Rozmiar w gigabajtach (puste = całe wolne miejsce)", nl: "Grootte in gigabytes (leeg = alle vrije ruimte)"), "") else { return };
     let size = if s.trim().is_empty() {

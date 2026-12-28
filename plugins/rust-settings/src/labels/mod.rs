@@ -82,7 +82,7 @@ pub(super) fn topo_name(t: display::Topo) -> &'static str {
 pub(super) fn primary_text() -> String {
     match display::monitor_info() {
         Some((_, _, _, true)) => t!("Этот дисплей основной", "This is the main display", ar: "هذه هي الشاشة الرئيسية", ja: "これがメイン ディスプレイです", pt: "Esta é a tela principal", zh: "这是主显示器", es: "Esta es la pantalla principal", de: "Das ist der Hauptbildschirm", fr: "Ceci est l’écran principal", tr: "Bu ana ekran", tw: "這是主顯示器", uk: "Цей дисплей основний", pl: "To jest ekran główny", nl: "Dit is het hoofdbeeldscherm").into(),
-        Some(_) => t!("Сделать основным", "Make main", ar: "جعله الرئيسي", ja: "メインにする", pt: "Tornar principal", zh: "设为主显示器", es: "Convertir en principal", de: "Zum Hauptbildschirm machen", fr: "Définir comme écran principal", tr: "Ana ekran yap", tw: "設為主顯示器", uk: "Зробити основним", pl: "Ustaw jako główny", nl: "Hoofdbeeldscherm maken").into(),
+        Some(_) => t!("Сделать основным", "Make main", ar: "جعله الرئيسي", ja: "メインにする", pt: "Tornar principal", zh: "设为主显示器", es: "Convertir en principal", de: "Zum Hauptbildschirm machen", fr: "Définir comme écran principal", tr: "Ana ekran yap", tw: "設為主顯示器", uk: "Зробити основним", pl: "Ustaw jako główny", nl: "Als hoofdbeeldscherm instellen").into(),
         None => "?".into(),
     }
 }
@@ -136,7 +136,7 @@ pub(super) fn night_labels() -> Vec<String> {
         .map(|&k| match k {
             0 => t!("Выкл.", "Off", ar: "إيقاف", ja: "オフ", pt: "Desligado", zh: "关", es: "Desactivado", de: "Aus", fr: "Désactivé", tr: "Kapalı", tw: "關閉", uk: "Вимк.", pl: "Wył.", nl: "Uit").to_string(),
             5500 => tf!("Слабый · {} K", "Low · {} K", ar: "منخفض · {} K", ja: "弱 · {} K", pt: "Fraco · {} K", zh: "弱 · {} K", es: "Baja · {} K", de: "Schwach · {} K", fr: "Faible · {} K", tr: "Düşük · {} K", tw: "低 · {} K", uk: "Слабкий · {} K", pl: "Słabe · {} K", nl: "Laag · {} K", k),
-            4800 => tf!("Средний · {} K", "Medium · {} K", ar: "متوسط · {} K", ja: "中 · {} K", pt: "Médio · {} K", zh: "中 · {} K", es: "Media · {} K", de: "Mittel · {} K", fr: "Moyen · {} K", tr: "Orta · {} K", tw: "中 · {} K", uk: "Середній · {} K", pl: "Średnie · {} K", nl: "Middel · {} K", k),
+            4800 => tf!("Средний · {} K", "Medium · {} K", ar: "متوسط · {} K", ja: "中 · {} K", pt: "Médio · {} K", zh: "中 · {} K", es: "Media · {} K", de: "Mittel · {} K", fr: "Moyen · {} K", tr: "Orta · {} K", tw: "中 · {} K", uk: "Середній · {} K", pl: "Średnie · {} K", nl: "Gemiddeld · {} K", k),
             4200 => tf!("Сильный · {} K", "Strong · {} K", ar: "قوي · {} K", ja: "強 · {} K", pt: "Forte · {} K", zh: "强 · {} K", es: "Fuerte · {} K", de: "Stark · {} K", fr: "Fort · {} K", tr: "Güçlü · {} K", tw: "強 · {} K", uk: "Сильний · {} K", pl: "Mocne · {} K", nl: "Sterk · {} K", k),
             3600 => tf!("Очень сильный · {} K", "Very strong · {} K", ar: "قوي جدًا · {} K", ja: "とても強 · {} K", pt: "Muito forte · {} K", zh: "很强 · {} K", es: "Muy fuerte · {} K", de: "Sehr stark · {} K", fr: "Très fort · {} K", tr: "Çok güçlü · {} K", tw: "很強 · {} K", uk: "Дуже сильний · {} K", pl: "Bardzo mocne · {} K", nl: "Zeer sterk · {} K", k),
             _ => tf!("Максимальный · {} K", "Maximum · {} K", ar: "الحد الأقصى · {} K", ja: "最大 · {} K", pt: "Máximo · {} K", zh: "最高 · {} K", es: "Máxima · {} K", de: "Maximal · {} K", fr: "Maximal · {} K", tr: "En yüksek · {} K", tw: "最高 · {} K", uk: "Максимальний · {} K", pl: "Maksymalne · {} K", nl: "Maximaal · {} K", k),

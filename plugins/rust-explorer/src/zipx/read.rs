@@ -54,13 +54,13 @@ pub(super) fn central_directory<F: Read + Seek>(f: &mut F, mut visit: impl FnMut
                 z = read_at(f, dir_end, 56)?;
             }
             if u32_at(&z, 0) != 0x0606_4b50 {
-                return Err(bad(winrust_common::t!("Каталог ZIP64 повреждён", "broken ZIP64 directory", ar: "دليل ZIP64 تالف", zh: "ZIP64 目录已损坏", tw: "ZIP64 目錄已損毀", ja: "ZIP64 ディレクトリが破損しています", pt: "Diretório ZIP64 danificado", cs: "Poškozený adresář ZIP64", es: "Directorio ZIP64 dañado", de: "ZIP64-Verzeichnis beschädigt", fr: "Répertoire ZIP64 endommagé", tr: "ZIP64 dizini bozuk", ko: "ZIP64 디렉터리 손상", uk: "Каталог ZIP64 пошкоджено", pl: "uszkodzony katalog ZIP64", nl: "beschadigde ZIP64-map")));
+                return Err(bad(winrust_common::t!("Каталог ZIP64 повреждён", "broken ZIP64 directory", ar: "دليل ZIP64 تالف", zh: "ZIP64 目录已损坏", tw: "ZIP64 目錄已損毀", ja: "ZIP64 ディレクトリが破損しています", pt: "Diretório ZIP64 danificado", cs: "Poškozený adresář ZIP64", es: "Directorio ZIP64 dañado", de: "ZIP64-Verzeichnis beschädigt", fr: "Répertoire ZIP64 endommagé", tr: "ZIP64 dizini bozuk", ko: "ZIP64 디렉터리 손상", uk: "Каталог ZIP64 пошкоджено", pl: "uszkodzony katalog ZIP64", nl: "beschadigde ZIP64-directory")));
             }
             (count, size, start) = (u64_at(&z, 32), u64_at(&z, 40), u64_at(&z, 48));
         }
     }
     if size > 1 << 30 {
-        return Err(bad(winrust_common::t!("Центральный каталог слишком велик", "central directory is too big", ar: "الدليل المركزي كبير جدًا", zh: "压缩包中央目录过大", tw: "壓縮檔中央目錄過大", ja: "中央ディレクトリが大きすぎます", pt: "Diretório central muito grande", cs: "Příliš velký centrální adresář", es: "Directorio central demasiado grande", de: "Zentrales Verzeichnis zu groß", fr: "Répertoire central trop volumineux", tr: "Merkez dizin çok büyük", ko: "중앙 디렉터리가 너무 큽니다", uk: "Центральний каталог завеликий", pl: "katalog centralny jest zbyt duży", nl: "de centrale map is te groot")));
+        return Err(bad(winrust_common::t!("Центральный каталог слишком велик", "central directory is too big", ar: "الدليل المركزي كبير جدًا", zh: "压缩包中央目录过大", tw: "壓縮檔中央目錄過大", ja: "中央ディレクトリが大きすぎます", pt: "Diretório central muito grande", cs: "Příliš velký centrální adresář", es: "Directorio central demasiado grande", de: "Zentrales Verzeichnis zu groß", fr: "Répertoire central trop volumineux", tr: "Merkez dizin çok büyük", ko: "중앙 디렉터리가 너무 큽니다", uk: "Центральний каталог завеликий", pl: "katalog centralny jest zbyt duży", nl: "de centrale directory is te groot")));
     }
     // A self-extracting archive has a program before it, and its offsets may not count that: then the directory is not at `start`.
     let in_place = count == 0 || read_at(f, start, 4).is_ok_and(|b| u32_at(&b, 0) == 0x0201_4b50);
@@ -69,12 +69,12 @@ pub(super) fn central_directory<F: Read + Seek>(f: &mut F, mut visit: impl FnMut
     let mut i = 0usize;
     for _ in 0..count {
         if i + 46 > cd.len() || u32_at(&cd, i) != 0x0201_4b50 {
-            return Err(bad(winrust_common::t!("Повреждён центральный каталог", "broken central directory", ar: "دليل مركزي تالف", zh: "压缩包中央目录已损坏", tw: "壓縮檔中央目錄已損毀", ja: "中央ディレクトリが破損しています", pt: "Diretório central danificado", cs: "Poškozený centrální adresář", es: "Directorio central dañado", de: "Zentrales Verzeichnis beschädigt", fr: "Répertoire central endommagé", tr: "Merkez dizin bozuk", ko: "중앙 디렉터리 손상", uk: "Центральний каталог пошкоджено", pl: "uszkodzony katalog centralny", nl: "beschadigde centrale map")));
+            return Err(bad(winrust_common::t!("Повреждён центральный каталог", "broken central directory", ar: "دليل مركزي تالف", zh: "压缩包中央目录已损坏", tw: "壓縮檔中央目錄已損毀", ja: "中央ディレクトリが破損しています", pt: "Diretório central danificado", cs: "Poškozený centrální adresář", es: "Directorio central dañado", de: "Zentrales Verzeichnis beschädigt", fr: "Répertoire central endommagé", tr: "Merkez dizin bozuk", ko: "중앙 디렉터리 손상", uk: "Центральний каталог пошкоджено", pl: "uszkodzony katalog centralny", nl: "beschadigde centrale directory")));
         }
         let (flags, method) = (u16_at(&cd, i + 8), u16_at(&cd, i + 10));
         let (nl, el, cl) = (u16_at(&cd, i + 28) as usize, u16_at(&cd, i + 30) as usize, u16_at(&cd, i + 32) as usize);
         if i + 46 + nl + el + cl > cd.len() {
-            return Err(bad(winrust_common::t!("Повреждён центральный каталог", "broken central directory", ar: "دليل مركزي تالف", zh: "压缩包中央目录已损坏", tw: "壓縮檔中央目錄已損毀", ja: "中央ディレクトリが破損しています", pt: "Diretório central danificado", cs: "Poškozený centrální adresář", es: "Directorio central dañado", de: "Zentrales Verzeichnis beschädigt", fr: "Répertoire central endommagé", tr: "Merkez dizin bozuk", ko: "중앙 디렉터리 손상", uk: "Центральний каталог пошкоджено", pl: "uszkodzony katalog centralny", nl: "beschadigde centrale map")));
+            return Err(bad(winrust_common::t!("Повреждён центральный каталог", "broken central directory", ar: "دليل مركزي تالف", zh: "压缩包中央目录已损坏", tw: "壓縮檔中央目錄已損毀", ja: "中央ディレクトリが破損しています", pt: "Diretório central danificado", cs: "Poškozený centrální adresář", es: "Directorio central dañado", de: "Zentrales Verzeichnis beschädigt", fr: "Répertoire central endommagé", tr: "Merkez dizin bozuk", ko: "중앙 디렉터리 손상", uk: "Центральний каталог пошкоджено", pl: "uszkodzony katalog centralny", nl: "beschadigde centrale directory")));
         }
         let mut e = Entry {
             time: (u16_at(&cd, i + 12), u16_at(&cd, i + 14)),

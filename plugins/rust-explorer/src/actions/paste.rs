@@ -185,7 +185,7 @@ pub(crate) fn create_shortcut_label() -> &'static str {
 }
 
 pub(crate) fn send_to_desktop_label() -> &'static str {
-    t!("Отправить на рабочий стол (ярлык)", "Send to desktop (create shortcut)", ar: "إرسال إلى سطح المكتب (إنشاء اختصار)", ja: "デスクトップへ送る (ショートカットの作成)", pt: "Enviar para a área de trabalho (criar atalho)", zh: "发送到桌面快捷方式", cs: "Odeslat na plochu (vytvořit zástupce)", es: "Enviar al escritorio (crear acceso directo)", de: "An Desktop senden (Verknüpfung erstellen)", fr: "Envoyer sur le Bureau (créer un raccourci)", tr: "Masaüstüne gönder (kısayol oluştur)", tw: "傳送到桌面 (建立捷徑)", ko: "바탕 화면으로 보내기(바로 가기 만들기)", uk: "Надіслати на робочий стіл (створити ярлик)", pl: "Wyślij na pulpit (utwórz skrót)", nl: "Naar bureaublad verzenden (snelkoppeling maken)")
+    t!("Отправить на рабочий стол (ярлык)", "Send to desktop (create shortcut)", ar: "إرسال إلى سطح المكتب (إنشاء اختصار)", ja: "デスクトップへ送る (ショートカットの作成)", pt: "Enviar para a área de trabalho (criar atalho)", zh: "发送到桌面快捷方式", cs: "Odeslat na plochu (vytvořit zástupce)", es: "Enviar al escritorio (crear acceso directo)", de: "An Desktop senden (Verknüpfung erstellen)", fr: "Envoyer sur le Bureau (créer un raccourci)", tr: "Masaüstüne gönder (kısayol oluştur)", tw: "傳送到桌面 (建立捷徑)", ko: "바탕 화면으로 보내기(바로 가기 만들기)", uk: "Надіслати на робочий стіл (створити ярлик)", pl: "Wyślij na pulpit (utwórz skrót)", nl: "Snelkoppeling op bureaublad maken")
 }
 
 pub(crate) fn paste_shortcut_label() -> &'static str {

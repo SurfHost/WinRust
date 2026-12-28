@@ -65,7 +65,7 @@ mod tests {
     }
 
     fn perf_title() -> &'static str {
-        t!("Производительность и работоспособность", "Device performance & health", ar: "أداء الجهاز وصحته", ja: "デバイスのパフォーマンスと正常性", pt: "Desempenho e integridade", zh: "设备性能和运行状况", cs: "Výkon a stav zařízení", es: "Rendimiento y estado del dispositivo", de: "Geräteleistung & -integrität", fr: "Performances et intégrité", tr: "Cihaz performansı ve sağlığı", tw: "裝置效能與健康情況", ko: "장치 성능 및 상태", uk: "Продуктивність і працездатність", pl: "Wydajność i kondycja urządzenia", nl: "Prestaties en status van apparaat")
+        t!("Производительность и работоспособность", "Device performance & health", ar: "أداء الجهاز وصحته", ja: "デバイスのパフォーマンスと正常性", pt: "Desempenho e integridade", zh: "设备性能和运行状况", cs: "Výkon a stav zařízení", es: "Rendimiento y estado del dispositivo", de: "Geräteleistung & -integrität", fr: "Performances et intégrité", tr: "Cihaz performansı ve sağlığı", tw: "裝置效能與健康情況", ko: "장치 성능 및 상태", uk: "Продуктивність і працездатність", pl: "Wydajność i kondycja urządzenia", nl: "Apparaatprestaties en -status")
     }
 
     #[test]

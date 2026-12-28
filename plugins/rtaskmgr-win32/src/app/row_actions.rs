@@ -26,7 +26,7 @@ impl App {
             return;
         }
         let report = |what: &str, ok: usize| {
-            self.toast(&if ok == pids.len() { tf!("{what}: готово ({ok})", "{what}: done ({ok})", ar: "{what}: تم ({ok})", ja: "{what}: 完了 ({ok})", pt: "{what}: concluído ({ok})", zh: "{what}：完成（{ok}）", es: "{what}: listo ({ok})", de: "{what}: erledigt ({ok})", fr: "{what} : terminé ({ok})", tr: "{what}: tamamlandı ({ok})", tw: "{what}：已完成（{ok}）", uk: "{what}: готово ({ok})", pl: "{what}: gotowe ({ok})", nl: "{what}: gereed ({ok})") } else {
+            self.toast(&if ok == pids.len() { tf!("{what}: готово ({ok})", "{what}: done ({ok})", ar: "{what}: تم ({ok})", ja: "{what}: 完了 ({ok})", pt: "{what}: concluído ({ok})", zh: "{what}：完成（{ok}）", es: "{what}: listo ({ok})", de: "{what}: erledigt ({ok})", fr: "{what} : terminé ({ok})", tr: "{what}: tamamlandı ({ok})", tw: "{what}：已完成（{ok}）", uk: "{what}: готово ({ok})", pl: "{what}: gotowe ({ok})", nl: "{what}: klaar ({ok})") } else {
                 tf!("{what}: удалось {ok} из {}", "{what}: {ok} of {} succeeded", ar: "{what}: نجحت {ok} من {}", ja: "{what}: {ok} / {} 成功", pt: "{what}: {ok} de {} concluídos", zh: "{what}: 成功 {ok} / {}", cs: "{what}: úspěch {ok} z {}", es: "{what}: {ok} de {} completados", de: "{what}: {ok} von {} erfolgreich", fr: "{what}: {ok} sur {} réussis", tr: "{what}: {ok} / {} başarılı", tw: "{what}: 成功 {ok} / {}", ko: "{what}: {ok} / {} 성공", uk: "{what}: успішно {ok} з {}", pl: "{what}: powiodło się {ok} z {}", nl: "{what}: {ok} van {} gelukt", pids.len())
             });
         };

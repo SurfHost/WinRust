@@ -67,7 +67,7 @@ pub fn run(on: bool) -> i32 {
 
     let g = match existing.or_else(|| guid_in(&powercfg(&["/duplicatescheme", SAVER]))) {
         Some(g) => g,
-        None => { eprintln!("{}", winrust_common::t!("could not create power scheme", "could not create power scheme", ar: "تعذر إنشاء مخطط الطاقة", tw: "無法建立電源計劃", uk: "не вдалося створити схему живлення", es: "no se pudo crear el plan de energía", de: "Energieschema konnte nicht erstellt werden", pl: "nie udało się utworzyć planu zasilania", nl: "kan geen energieschema maken")); return 1; }
+        None => { eprintln!("{}", winrust_common::t!("could not create power scheme", "could not create power scheme", ar: "تعذر إنشاء مخطط الطاقة", tw: "無法建立電源計劃", uk: "не вдалося створити схему живлення", es: "no se pudo crear el plan de energía", de: "Energieschema konnte nicht erstellt werden", pl: "nie udało się utworzyć planu zasilania", nl: "kan geen energiebeheerschema maken")); return 1; }
     };
     powercfg(&["/changename", &g, NAME, "Max battery life"]);
     // DC = on battery: CPU 40%, no turbo, passive cooling, screen off 1 min, sleep 10 min, brightness 20%

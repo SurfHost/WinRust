@@ -47,7 +47,7 @@ pub(super) fn paint_screen(dc: HDC, rc: RECT) {
             g::poly(dc, &[(tx - s * 0.32, ty - s * 0.46), (tx - s * 0.32, ty + s * 0.46), (tx + s * 0.50, ty)], c.accent, px(2) as f32);
             (
                 t!("Откройте медиафайл", "Open a media file", ar: "افتح ملف وسائط", ja: "メディアファイルを開く", pt: "Abra um arquivo de mídia", zh: "打开媒体文件", es: "Abre un archivo multimedia", de: "Mediendatei öffnen", fr: "Ouvrir un fichier multimédia", tr: "Bir medya dosyası aç", tw: "開啟媒體檔案", uk: "Відкрийте медіафайл", pl: "Otwórz plik multimedialny", nl: "Open een mediabestand").to_string(),
-                t!("…или перетащите его сюда", "or drop it here", ar: "أو أفلته هنا", ja: "またはここへドロップ", pt: "ou solte-o aqui", zh: "或将其拖放到这里", es: "o suéltalo aquí", de: "oder hierher ziehen", fr: "ou déposez-le ici", tr: "veya buraya bırakın", tw: "或將它拖放到這裡", uk: "…або перетягніть його сюди", pl: "lub upuść go tutaj", nl: "of zet het hier neer").to_string(),
+                t!("…или перетащите его сюда", "or drop it here", ar: "أو أفلته هنا", ja: "またはここへドロップ", pt: "ou solte-o aqui", zh: "或将其拖放到这里", es: "o suéltalo aquí", de: "oder hierher ziehen", fr: "ou déposez-le ici", tr: "veya buraya bırakın", tw: "或將它拖放到這裡", uk: "…або перетягніть його сюди", pl: "lub upuść go tutaj", nl: "of sleep het hierheen").to_string(),
             )
         }
         ScreenKind::Audio(name, line) => {

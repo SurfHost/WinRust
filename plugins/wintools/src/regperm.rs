@@ -242,7 +242,7 @@ pub fn dialog(h: HWND, path: &str) {
         return;
     }
     let Some(user) = prompt(h, t!("Учётная запись", "Account", ar: "الحساب", tw: "帳戶", uk: "Обліковий запис", es: "Cuenta", fr: "Compte", de: "Konto", tr: "Hesap", pl: "Konto", nl: "Account"), "").filter(|s| !s.is_empty()) else { return };
-    let what = t!("Права: чтение, полный или убрать (r / f / -)", "Rights: read, full or remove (r / f / -)", ar: "الحقوق: القراءة أو التحكم الكامل أو الإزالة (r / f / -)", tw: "權限：讀取、完全控制或移除 (r / f / -)", uk: "Права: читання, повний або прибрати (r / f / -)", es: "Derechos: lectura, total o quitar (r / f / -)", fr: "Droits : lecture, total ou retirer (r / f / -)", de: "Rechte: Lesen, Vollzugriff oder entfernen (r / f / -)", tr: "Haklar: okuma, tam veya kaldır (r / f / -)", pl: "Uprawnienia: odczyt, pełne lub usuń (r / f / -)", nl: "Rechten: lezen, volledig of verwijderen (r / f / -)");
+    let what = t!("Права: чтение, полный или убрать (r / f / -)", "Rights: read, full or remove (r / f / -)", ar: "الحقوق: القراءة أو التحكم الكامل أو الإزالة (r / f / -)", tw: "權限：讀取、完全控制或移除 (r / f / -)", uk: "Права: читання, повний або прибрати (r / f / -)", es: "Derechos: lectura, total o quitar (r / f / -)", fr: "Droits : lecture, total ou retirer (r / f / -)", de: "Rechte: Lesen, Vollzugriff oder entfernen (r / f / -)", tr: "Haklar: okuma, tam veya kaldır (r / f / -)", pl: "Uprawnienia: odczyt, pełne lub usuń (r / f / -)", nl: "Rechten: lezen (r), volledig (f) of verwijderen (-)");
     let Some(choice) = prompt(h, what, "r") else { return };
     let (mode, mask) = match choice.trim() {
         // SET, not GRANT: that one adds to what the account has, and "read" left full control as it was

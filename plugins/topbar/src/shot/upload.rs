@@ -45,7 +45,7 @@ fn curl(expiry: shotup::Expiry, name: &str, mime: &str, input: Vec<u8>) -> Resul
 
 /// The upload is going; the bar says so until the link or the error comes.
 pub(crate) unsafe fn uploading_notice(bar: HWND) {
-    say(bar, t!("Загрузка скриншота…", "Uploading the screenshot…", ar: "جارٍ رفع لقطة الشاشة…", tw: "正在上傳截圖…", de: "Bildschirmfoto wird hochgeladen…", nl: "De schermafbeelding uploaden…").to_string());
+    say(bar, t!("Загрузка скриншота…", "Uploading the screenshot…", ar: "جارٍ رفع لقطة الشاشة…", tw: "正在上傳截圖…", de: "Bildschirmfoto wird hochgeladen…", nl: "Schermafbeelding uploaden…").to_string());
 }
 
 /// The upload is over: the address goes to the clipboard, and either way the bar says so.

@@ -45,7 +45,7 @@ pub(super) unsafe fn paint(h: HWND) {
         draw_text(dc, &tf!("от {}", "by {}", ar: "بواسطة {}", ja: "作者 {}", pt: "por {}", zh: "作者 {}", cs: "od {}", es: "por {}", de: "von {}", fr: "par {}", tr: "geliştiren: {}", tw: "作者 {}", ko: "제작: {}", uk: "автор: {}", pl: "autor: {}", nl: "door {}", e.author), tx, ty + p(20), dim, 11, 400, sc);
         draw_text(dc, &e.category, tx, ty + p(38), dim, 11, 400, sc);
         // Reviewed badge
-        let badge = t!("Проверено", "Reviewed", ar: "تمت مراجعته", ja: "レビュー済み", pt: "Revisado", zh: "已审核", cs: "Zkontrolováno", es: "Revisado", de: "Geprüft", fr: "Vérifié", tr: "İncelendi", tw: "已審核", ko: "검토됨", uk: "Перевірено", pl: "Sprawdzone", nl: "Beoordeeld");
+        let badge = t!("Проверено", "Reviewed", ar: "تمت مراجعته", ja: "レビュー済み", pt: "Revisado", zh: "已审核", cs: "Zkontrolováno", es: "Revisado", de: "Geprüft", fr: "Vérifié", tr: "İncelendi", tw: "已審核", ko: "검토됨", uk: "Перевірено", pl: "Sprawdzone", nl: "Gecontroleerd");
         draw_text(dc, badge, tx, ty + p(56), acc, 10, 700, sc);
         // button
         let br = button_rect(r);

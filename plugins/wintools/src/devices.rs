@@ -96,7 +96,7 @@ fn load() {
             let d = &devs[i];
             unfold |= d.problem != 0;
             let label = match (d.absent, d.problem) {
-                (true, _) => format!("{} ({})", d.name, t!("отсутствует", "not connected", ar: "غير متصل", tw: "未連線", uk: "відсутнє", es: "no conectado", fr: "non connecté", de: "nicht angeschlossen", tr: "bağlı değil", pl: "niepodłączone", nl: "niet verbonden")),
+                (true, _) => format!("{} ({})", d.name, t!("отсутствует", "not connected", ar: "غير متصل", tw: "未連線", uk: "відсутнє", es: "no conectado", fr: "non connecté", de: "nicht angeschlossen", tr: "bağlı değil", pl: "niepodłączone", nl: "niet aangesloten")),
                 (false, 0) => d.name.clone(),
                 _ => format!("⚠ {}", d.name),
             };
@@ -123,7 +123,7 @@ fn selected_dev() -> Option<Dev> {
 
 fn problem_text(code: u32) -> String {
     match code {
-        0 => t!("Работает нормально", "Working properly", ar: "يعمل بشكل صحيح", tw: "運作正常", uk: "Працює нормально", es: "Funciona correctamente", fr: "Fonctionne correctement", de: "Funktioniert einwandfrei", tr: "Düzgün çalışıyor", pl: "Działa poprawnie", nl: "Werkt goed").into(),
+        0 => t!("Работает нормально", "Working properly", ar: "يعمل بشكل صحيح", tw: "運作正常", uk: "Працює нормально", es: "Funciona correctamente", fr: "Fonctionne correctement", de: "Funktioniert einwandfrei", tr: "Düzgün çalışıyor", pl: "Działa poprawnie", nl: "Werkt correct").into(),
         22 => t!("Отключено (код 22)", "Disabled (code 22)", ar: "معطّل (الرمز 22)", tw: "已停用 (代碼 22)", uk: "Вимкнено (код 22)", es: "Deshabilitado (código 22)", fr: "Désactivé (code 22)", de: "Deaktiviert (Code 22)", tr: "Devre dışı (kod 22)", pl: "Wyłączone (kod 22)", nl: "Uitgeschakeld (code 22)").into(),
         28 => t!("Нет драйвера (код 28)", "No driver (code 28)", ar: "لا يوجد برنامج تشغيل (الرمز 28)", tw: "沒有驅動程式 (代碼 28)", uk: "Немає драйвера (код 28)", es: "Sin controlador (código 28)", fr: "Aucun pilote (code 28)", de: "Kein Treiber (Code 28)", tr: "Sürücü yok (kod 28)", pl: "Brak sterownika (kod 28)", nl: "Geen stuurprogramma (code 28)").into(),
         c => tf!("Ошибка, код {c}", "Problem, code {c}", ar: "مشكلة، الرمز {c}", tw: "發生問題，代碼 {c}", uk: "Помилка, код {c}", es: "Problema, código {c}", fr: "Problème, code {c}", de: "Problem, Code {c}", tr: "Sorun, kod {c}", pl: "Problem, kod {c}", nl: "Probleem, code {c}"),
@@ -236,8 +236,8 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
                 (7, t!("Откатить драйвер…", "Roll back driver…", ar: "استرجاع برنامج التشغيل…", tw: "回復驅動程式…", uk: "Відкотити драйвер…", es: "Volver al controlador anterior…", fr: "Restaurer le pilote précédent…", de: "Vorherigen Treiber wiederherstellen…", tr: "Sürücüyü geri al…", pl: "Przywróć sterownik…", nl: "Vorig stuurprogramma terugzetten…")),
                 (8, t!("Удалить устройство…", "Uninstall device…", ar: "إلغاء تثبيت الجهاز…", tw: "解除安裝裝置…", uk: "Видалити пристрій…", es: "Desinstalar dispositivo…", fr: "Désinstaller le périphérique…", de: "Gerät deinstallieren…", tr: "Aygıtı kaldır…", pl: "Odinstaluj urządzenie…", nl: "Apparaat verwijderen…")),
                 (0, ""),
-                (9, t!("Показать или скрыть отсутствующие", "Show or hide absent devices", ar: "إظهار الأجهزة الغائبة أو إخفاؤها", tw: "顯示或隱藏未連線的裝置", uk: "Показати або приховати відсутні", es: "Mostrar u ocultar dispositivos ausentes", fr: "Afficher ou masquer les périphériques absents", de: "Nicht angeschlossene Geräte ein- oder ausblenden", tr: "Bağlı olmayan aygıtları göster veya gizle", pl: "Pokaż lub ukryj nieobecne urządzenia", nl: "Afwezige apparaten weergeven of verbergen")),
-                (3, t!("Искать новое оборудование", "Scan for hardware changes", ar: "البحث عن تغييرات الأجهزة", tw: "掃描硬體變更", uk: "Шукати нове обладнання", es: "Buscar cambios de hardware", fr: "Rechercher les modifications du matériel", de: "Nach geänderter Hardware suchen", tr: "Donanım değişikliklerini tara", pl: "Skanuj w poszukiwaniu zmian sprzętu", nl: "Zoeken naar gewijzigde hardware")),
+                (9, t!("Показать или скрыть отсутствующие", "Show or hide absent devices", ar: "إظهار الأجهزة الغائبة أو إخفاؤها", tw: "顯示或隱藏未連線的裝置", uk: "Показати або приховати відсутні", es: "Mostrar u ocultar dispositivos ausentes", fr: "Afficher ou masquer les périphériques absents", de: "Nicht angeschlossene Geräte ein- oder ausblenden", tr: "Bağlı olmayan aygıtları göster veya gizle", pl: "Pokaż lub ukryj nieobecne urządzenia", nl: "Niet-aangesloten apparaten weergeven of verbergen")),
+                (3, t!("Искать новое оборудование", "Scan for hardware changes", ar: "البحث عن تغييرات الأجهزة", tw: "掃描硬體變更", uk: "Шукати нове обладнання", es: "Buscar cambios de hardware", fr: "Rechercher les modifications du matériel", de: "Nach geänderter Hardware suchen", tr: "Donanım değişikliklerini tara", pl: "Skanuj w poszukiwaniu zmian sprzętu", nl: "Zoeken naar gewijzigde apparaten")),
                 (4, t!("Обновить\tF5", "Refresh\tF5", ar: "تحديث\tF5", tw: "重新整理\tF5", uk: "Оновити\tF5", es: "Actualizar\tF5", fr: "Actualiser\tF5", de: "Aktualisieren\tF5", tr: "Yenile\tF5", pl: "Odśwież\tF5", nl: "Vernieuwen\tF5")),
                 (5, t!("Перезапустить от администратора", "Restart as administrator", ar: "إعادة التشغيل كمسؤول", tw: "以系統管理員身分重新啟動", uk: "Перезапустити від адміністратора", es: "Reiniciar como administrador", fr: "Redémarrer en tant qu’administrateur", de: "Als Administrator neu starten", tr: "Yönetici olarak yeniden başlat", pl: "Uruchom ponownie jako administrator", nl: "Opnieuw starten als administrator")),
             ])]);

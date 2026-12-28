@@ -233,7 +233,7 @@ pub(super) fn change(op: Op) {
 pub fn screen_choices() -> (Vec<String>, Option<usize>) {
     let shown = displays();
     let word = t!("Экран", "Display", ar: "العرض", ja: "ディスプレイ", pt: "Tela", zh: "显示器", es: "Pantalla", de: "Bildschirm", fr: "Écran", tr: "Ekran", tw: "顯示器", ko: "디스플레이", uk: "Екран", pl: "Ekran", nl: "Beeldscherm");
-    let main = t!("основной", "main", ar: "رئيسية", ja: "メイン", pt: "principal", zh: "主", es: "principal", de: "Hauptbildschirm", fr: "principal", tr: "ana", tw: "主要", ko: "주", uk: "основний", pl: "główny", nl: "hoofdscherm");
+    let main = t!("основной", "main", ar: "رئيسية", ja: "メイン", pt: "principal", zh: "主", es: "principal", de: "Hauptbildschirm", fr: "principal", tr: "ana", tw: "主要", ko: "주", uk: "основний", pl: "główny", nl: "hoofdbeeldscherm");
     let mut list: Vec<String> = shown.iter().enumerate().map(|(i, d)| {
         let (l, t, r, b) = d.rect;
         format!("{word} {} — {} × {}{}", i + 1, r - l, b - t, if (l, t) == (0, 0) { format!(" ({main})") } else { String::new() })
@@ -269,7 +269,7 @@ fn pause_on() -> Option<bool> { Some(Live::load().pause) }
 /// The live part of the Wallpapers page.
 pub(super) fn rows() -> Vec<Row> {
     let mut rows = vec![
-        Row::Header(t!("Живые обои", "Live wallpapers", ar: "الخلفيات الحية", ja: "ライブ壁紙", pt: "Planos de fundo animados", zh: "动态壁纸", es: "Fondos animados", de: "Live-Hintergründe", fr: "Fonds animés", tr: "Canlı duvar kâğıtları", tw: "動態桌布", ko: "라이브 배경 화면", uk: "Живі шпалери", pl: "Żywe tapety", nl: "Live achtergronden").into()),
+        Row::Header(t!("Живые обои", "Live wallpapers", ar: "الخلفيات الحية", ja: "ライブ壁紙", pt: "Planos de fundo animados", zh: "动态壁纸", es: "Fondos animados", de: "Live-Hintergründe", fr: "Fonds animés", tr: "Canlı duvar kâğıtları", tw: "動態桌布", ko: "라이브 배경 화면", uk: "Живі шпалери", pl: "Żywe tapety", nl: "Live-achtergronden").into()),
         Row::Item(t!("Добавить видео…", "Add a video…", ar: "إضافة مقطع فيديو…", ja: "動画を追加…", pt: "Adicionar vídeo…", zh: "添加视频…", es: "Añadir un vídeo…", de: "Video hinzufügen …", fr: "Ajouter une vidéo…", tr: "Video ekle…", tw: "新增影片…", ko: "동영상 추가…", uk: "Додати відео…", pl: "Dodaj wideo…", nl: "Een video toevoegen…").into(), String::new(), Cmd::AddVideo),
     ];
     if let Some(exe) = engine() {
@@ -286,9 +286,9 @@ pub(super) fn rows() -> Vec<Row> {
     rows.extend([
         Row::Cycle(t!("Громкость", "Volume", ar: "مستوى الصوت", ja: "音量", pt: "Volume", zh: "音量", es: "Volumen", de: "Lautstärke", tr: "Ses düzeyi", tw: "音量", ko: "볼륨", uk: "Гучність", fr: "Volume", de: "Lautstärke", tr: "Ses", pl: "Głośność", nl: "Volume").into(), volume_text, Op::LiveVolume),
         Row::Cycle(t!("Скорость", "Speed", ar: "السرعة", ja: "速度", pt: "Velocidade", zh: "速度", es: "Velocidad", de: "Geschwindigkeit", fr: "Vitesse", tr: "Hız", tw: "速度", ko: "속도", uk: "Швидкість", pl: "Szybkość", nl: "Snelheid").into(), speed_text, Op::LiveSpeed),
-        Row::Cycle(t!("Размещение", "Placement", ar: "الموضع", ja: "表示方法", pt: "Ajuste", zh: "契合度", es: "Ajuste", de: "Anpassung", fr: "Ajustement", tr: "Yerleşim", tw: "顯示方式", ko: "맞춤 방식", uk: "Розміщення", pl: "Dopasowanie", nl: "Plaatsing").into(), fit_text, Op::LiveFit),
-        Row::Switch(t!("Пауза в играх и на весь экран", "Pause in games and fullscreen", ar: "الإيقاف المؤقت في الألعاب وملء الشاشة", ja: "ゲームと全画面表示中は一時停止", pt: "Pausar em jogos e tela cheia", zh: "游戏和全屏时暂停", es: "Pausar en juegos y pantalla completa", de: "Bei Spielen und Vollbild anhalten", fr: "Pause en jeu et en plein écran", tr: "Oyunlarda ve tam ekranda duraklat", tw: "遊戲與全螢幕時暫停", ko: "게임 및 전체 화면에서 일시 중지", uk: "Пауза в іграх і на весь екран", pl: "Wstrzymuj w grach i na pełnym ekranie", nl: "Onderbreken bij games en volledig scherm").into(), pause_on, Op::LivePause),
-        Row::Item(t!("Выключить живые обои", "Turn live wallpaper off", ar: "إيقاف تشغيل الخلفية الحية", ja: "ライブ壁紙をオフにする", pt: "Desativar plano de fundo animado", zh: "关闭动态壁纸", es: "Desactivar el fondo animado", de: "Live-Hintergrund ausschalten", fr: "Désactiver le fond animé", tr: "Canlı duvar kâğıdını kapat", tw: "關閉動態桌布", ko: "라이브 배경 화면 끄기", uk: "Вимкнути живі шпалери", pl: "Wyłącz żywą tapetę", nl: "Live achtergrond uitschakelen").into(), String::new(), Cmd::LiveOff),
+        Row::Cycle(t!("Размещение", "Placement", ar: "الموضع", ja: "表示方法", pt: "Ajuste", zh: "契合度", es: "Ajuste", de: "Anpassung", fr: "Ajustement", tr: "Yerleşim", tw: "顯示方式", ko: "맞춤 방식", uk: "Розміщення", pl: "Dopasowanie", nl: "Aanpassing").into(), fit_text, Op::LiveFit),
+        Row::Switch(t!("Пауза в играх и на весь экран", "Pause in games and fullscreen", ar: "الإيقاف المؤقت في الألعاب وملء الشاشة", ja: "ゲームと全画面表示中は一時停止", pt: "Pausar em jogos e tela cheia", zh: "游戏和全屏时暂停", es: "Pausar en juegos y pantalla completa", de: "Bei Spielen und Vollbild anhalten", fr: "Pause en jeu et en plein écran", tr: "Oyunlarda ve tam ekranda duraklat", tw: "遊戲與全螢幕時暫停", ko: "게임 및 전체 화면에서 일시 중지", uk: "Пауза в іграх і на весь екран", pl: "Wstrzymuj w grach i na pełnym ekranie", nl: "Pauzeren bij games en volledig scherm").into(), pause_on, Op::LivePause),
+        Row::Item(t!("Выключить живые обои", "Turn live wallpaper off", ar: "إيقاف تشغيل الخلفية الحية", ja: "ライブ壁紙をオフにする", pt: "Desativar plano de fundo animado", zh: "关闭动态壁纸", es: "Desactivar el fondo animado", de: "Live-Hintergrund ausschalten", fr: "Désactiver le fond animé", tr: "Canlı duvar kâğıdını kapat", tw: "關閉動態桌布", ko: "라이브 배경 화면 끄기", uk: "Вимкнути живі шпалери", pl: "Wyłącz żywą tapetę", nl: "Live-achtergrond uitschakelen").into(), String::new(), Cmd::LiveOff),
     ]);
     grid(&mut rows, videos);
     rows

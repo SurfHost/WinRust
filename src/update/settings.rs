@@ -40,7 +40,7 @@ pub(crate) fn manual_check(confirm: impl FnOnce(&str) -> bool) -> Result<String,
     let available = matches!(result, Ok(Some(_)));
     let applied = engine::manual_update(result, confirm, |v| autoupdate(Some(v)))?;
     Ok(applied.unwrap_or_else(|| if available {
-        t!("Обновление отменено", "Update canceled", ar: "أُلغي التحديث", tw: "已取消更新", uk: "Оновлення скасовано", es: "Actualización cancelada", de: "Update abgebrochen", pl: "Anulowano aktualizację", nl: "Bijwerken geannuleerd").into()
+        t!("Обновление отменено", "Update canceled", ar: "أُلغي التحديث", tw: "已取消更新", uk: "Оновлення скасовано", es: "Actualización cancelada", de: "Update abgebrochen", pl: "Anulowano aktualizację", nl: "Update geannuleerd").into()
     } else { String::new() }))
 }
 

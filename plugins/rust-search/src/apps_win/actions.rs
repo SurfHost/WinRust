@@ -65,7 +65,7 @@ fn prompt(name: &str, permissions: &[String]) -> String {
         tw: "安裝 {}？\n\n宣告的權限：{}\n\n「已審核」不保證安全；權限由作者宣告。",
         ko: "{}을(를) 설치할까요?\n\n선언된 권한: {}\n\n\"검토됨\"은 안전을 보장하지 않습니다. 권한은 작성자의 주장입니다.",
         uk: "Установити {}?\n\nЗаявлені дозволи: {}\n\n«Перевірено» — не гарантія безпеки; дозволи заявлені автором.",
-        pl: "Zainstalować {}?\n\nDeklarowane uprawnienia: {}\n\n„Sprawdzone” nie jest gwarancją bezpieczeństwa; uprawnienia to deklaracja autora.", nl: "{} installeren?\n\nOpgegeven machtigingen: {}\n\n\"Beoordeeld\" is geen garantie dat het veilig is; de machtigingen zijn door de auteur zelf opgegeven.",
+        pl: "Zainstalować {}?\n\nDeklarowane uprawnienia: {}\n\n„Sprawdzone” nie jest gwarancją bezpieczeństwa; uprawnienia to deklaracja autora.", nl: "{} installeren?\n\nOpgegeven machtigingen: {}\n\n\"Gecontroleerd\" is geen garantie dat het veilig is; de machtigingen zijn door de maker zelf opgegeven.",
         name, perms)
 }
 
@@ -110,7 +110,7 @@ fn remove_prompt(name: &str, folder: &str) -> String {
         tw: "移除 {}？\n\n這只會刪除該程式的資料夾：\n{}\n\n如果該程式在 Windows 中新增了內容（自動啟動、選單項目），請先關閉它，並執行該資料夾中它自己的解除安裝程式：解除安裝程式也會一併刪除。",
         ko: "{}을(를) 제거할까요?\n\n프로그램 폴더만 삭제됩니다:\n{}\n\n프로그램이 Windows에 추가한 항목(자동 시작, 메뉴 항목)이 있으면 먼저 프로그램을 닫고 이 폴더에 있는 자체 제거 프로그램을 실행하세요. 제거 프로그램도 함께 삭제됩니다.",
         uk: "Видалити {}?\n\nБуде видалено лише папку програми:\n{}\n\nЯкщо програма додала щось у Windows (автозапуск, пункти меню), спершу закрийте її та запустіть її власний деінсталятор із цієї папки: він видалиться разом із нею.",
-        pl: "Usunąć {}?\n\nSpowoduje to usunięcie tylko folderu programu:\n{}\n\nJeśli program dodał coś do Windows (autostart, pozycje menu), najpierw go zamknij i uruchom jego własny deinstalator z tego folderu: on też zostanie usunięty.", nl: "{} verwijderen?\n\nHiermee wordt alleen de map van het programma verwijderd:\n{}\n\nHeeft het programma iets aan Windows toegevoegd (automatisch starten, menu-items)? Sluit het dan eerst en voer het eigen verwijderprogramma uit die map uit: dat wordt ook verwijderd.",
+        pl: "Usunąć {}?\n\nSpowoduje to usunięcie tylko folderu programu:\n{}\n\nJeśli program dodał coś do Windows (autostart, pozycje menu), najpierw go zamknij i uruchom jego własny deinstalator z tego folderu: on też zostanie usunięty.", nl: "{} verwijderen?\n\nHiermee wordt alleen de map van het programma verwijderd:\n{}\n\nHeeft het programma iets aan Windows toegevoegd (automatisch starten, menu-items)? Sluit het dan eerst en start het eigen verwijderprogramma vanuit die map: dat wordt ook verwijderd.",
         name, folder)
 }
 

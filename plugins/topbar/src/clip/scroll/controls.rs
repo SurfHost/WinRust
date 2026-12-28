@@ -56,7 +56,7 @@ unsafe fn output(hw: HWND, kind: Output) {
         let s = slot.as_ref()?;
         Some((s.bitmap()?, s.view.rect, s.screen, s.image.height() as i32))
     }) else {
-        failed(hw, t!("Не удалось создать длинный снимок", "Could not create scrolling capture", ar: "تعذّر إنشاء لقطة تمرير", zh: "无法创建长截屏画布", tw: "無法建立長截圖畫布", ja: "スクロール画像を作成できません", pt: "Não foi possível criar a captura", cs: "Nelze vytvořit dlouhý snímek", es: "No se pudo crear la captura larga", de: "Scrollaufnahme konnte nicht erstellt werden", fr: "Création de la capture impossible", tr: "Uzun görüntü oluşturulamadı", ko: "스크롤 캡처를 만들 수 없습니다", pl: "Nie udało się utworzyć przewijanego zrzutu", nl: "Kan geen schuivende opname maken"));
+        failed(hw, t!("Не удалось создать длинный снимок", "Could not create scrolling capture", ar: "تعذّر إنشاء لقطة تمرير", zh: "无法创建长截屏画布", tw: "無法建立長截圖畫布", ja: "スクロール画像を作成できません", pt: "Não foi possível criar a captura", cs: "Nelze vytvořit dlouhý snímek", es: "No se pudo crear la captura larga", de: "Scrollaufnahme konnte nicht erstellt werden", fr: "Création de la capture impossible", tr: "Uzun görüntü oluşturulamadı", ko: "스크롤 캡처를 만들 수 없습니다", pl: "Nie udało się utworzyć przewijanego zrzutu", nl: "Kan geen schuivende schermafbeelding maken"));
         return;
     };
     let ok = match kind {
@@ -75,7 +75,7 @@ unsafe fn output(hw: HWND, kind: Output) {
         DestroyWindow(hw);
         if !matches!(kind, Output::Pin) { crate::shot::success(path.as_deref().unwrap_or("")); }
     } else {
-        failed(hw, t!("Не удалось экспортировать длинный снимок. Повторите попытку.", "Could not export scrolling capture. Try again.", ar: "تعذّر تصدير لقطة التمرير. حاول مرة أخرى.", zh: "长截屏导出失败，请重试", tw: "長截圖匯出失敗，請重試", ja: "スクロール画像の出力に失敗しました。再試行してください", pt: "Falha ao exportar. Tente novamente.", cs: "Export snímku se nezdařil. Zkuste to znovu.", es: "Error al exportar. Inténtalo de nuevo.", de: "Export fehlgeschlagen. Erneut versuchen.", fr: "Échec de l’exportation. Réessayez.", tr: "Aktarılamadı, tekrar deneyin.", ko: "긴 캡처 내보내기 실패. 다시 시도하세요", pl: "Nie udało się wyeksportować przewijanego zrzutu. Spróbuj ponownie.", nl: "Kan schuivende opname niet exporteren. Probeer het opnieuw."));
+        failed(hw, t!("Не удалось экспортировать длинный снимок. Повторите попытку.", "Could not export scrolling capture. Try again.", ar: "تعذّر تصدير لقطة التمرير. حاول مرة أخرى.", zh: "长截屏导出失败，请重试", tw: "長截圖匯出失敗，請重試", ja: "スクロール画像の出力に失敗しました。再試行してください", pt: "Falha ao exportar. Tente novamente.", cs: "Export snímku se nezdařil. Zkuste to znovu.", es: "Error al exportar. Inténtalo de nuevo.", de: "Export fehlgeschlagen. Erneut versuchen.", fr: "Échec de l’exportation. Réessayez.", tr: "Aktarılamadı, tekrar deneyin.", ko: "긴 캡처 내보내기 실패. 다시 시도하세요", pl: "Nie udało się wyeksportować przewijanego zrzutu. Spróbuj ponownie.", nl: "Kan de schuivende schermafbeelding niet exporteren. Probeer het opnieuw."));
     }
 }
 

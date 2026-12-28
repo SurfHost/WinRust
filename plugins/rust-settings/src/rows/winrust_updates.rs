@@ -18,7 +18,7 @@ fn localize_saved_note(note: &str) -> String {
     if note.is_empty() {
         String::new()
     } else if winrust_common::install::is_up_to_date(note) {
-        t!("Установлена последняя версия", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신 상태입니다", uk: "Встановлено останню версію", pl: "Aktualne", nl: "Bijgewerkt").into()
+        t!("Установлена последняя версия", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신 상태입니다", uk: "Встановлено останню версію", pl: "Aktualne", nl: "Up-to-date").into()
     } else if let Some(v) = note.strip_prefix("Update available: ") {
         tf!("Доступно обновление: {v}", "Update available: {v}", ar: "يتوفر تحديث: {v}", ja: "利用可能な更新: {v}", pt: "Atualização disponível: {v}", zh: "有可用更新：{v}", es: "Actualización disponible: {v}", de: "Update verfügbar: {v}", fr: "Mise à jour disponible : {v}", tr: "Güncelleme mevcut: {v}", tw: "有可用更新：{v}", ko: "업데이트 가능: {v}", uk: "Доступне оновлення: {v}", pl: "Dostępna aktualizacja: {v}", nl: "Update beschikbaar: {v}")
     } else {
@@ -95,7 +95,7 @@ pub(crate) fn check_winrust_unelevated() {
                 prog_label: None,
                 prog_pct: 0,
                 latest: None,
-                note: t!("Установлена последняя версия", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신 상태입니다", uk: "Встановлено останню версію", pl: "Aktualne", nl: "Bijgewerkt").into(),
+                note: t!("Установлена последняя версия", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신 상태입니다", uk: "Встановлено останню версію", pl: "Aktualne", nl: "Up-to-date").into(),
             },
             Err(e) => WrCheck {
                 busy: false,
@@ -147,7 +147,7 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
         Op::WinRustAutoUpdate,
     ));
     rows.push(Row::Switch(
-        t!("Только уведомлять (спрашивать перед установкой)", "Notify only (ask before installing)", ar: "الإعلام فقط (السؤال قبل التثبيت)", ja: "通知のみ (インストール前に確認)", pt: "Apenas notificar (perguntar antes de instalar)", zh: "仅通知（安装前询问）", es: "Solo notificar (preguntar antes de instalar)", de: "Nur benachrichtigen (vor Installation fragen)", fr: "Notifier seulement (demander avant d’installer)", tr: "Yalnızca bildir (yüklemeden önce sor)", tw: "僅通知（安裝前詢問）", ko: "알림만 표시 (설치 전 확인)", uk: "Лише сповіщати (питати перед встановленням)", pl: "Tylko powiadamiaj (pytaj przed instalacją)", nl: "Alleen melden (vragen voor het installeren)").into(),
+        t!("Только уведомлять (спрашивать перед установкой)", "Notify only (ask before installing)", ar: "الإعلام فقط (السؤال قبل التثبيت)", ja: "通知のみ (インストール前に確認)", pt: "Apenas notificar (perguntar antes de instalar)", zh: "仅通知（安装前询问）", es: "Solo notificar (preguntar antes de instalar)", de: "Nur benachrichtigen (vor Installation fragen)", fr: "Notifier seulement (demander avant d’installer)", tr: "Yalnızca bildir (yüklemeden önce sor)", tw: "僅通知（安裝前詢問）", ko: "알림만 표시 (설치 전 확인)", uk: "Лише сповіщати (питати перед встановленням)", pl: "Tylko powiadamiaj (pytaj przed instalacją)", nl: "Alleen melden (vragen vóór het installeren)").into(),
         winrust_notify_only_on,
         Op::WinRustNotifyOnly,
     ));
@@ -202,7 +202,7 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
                     rows.push(Row::Info(label.into(), t!("Установлено", "Installed", ar: "المثبتة", ja: "インストール済み", pt: "Instalado", zh: "已安装", es: "Instalado", de: "Installiert", fr: "Installé", tr: "Yüklü", tw: "已安裝", ko: "설치됨", uk: "Встановлено", pl: "Zainstalowano", nl: "Geïnstalleerd").into()));
                 }
                 winrust_common::install::CompState::UpToDate => {
-                    rows.push(Row::Info(label.into(), t!("Актуально", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신", uk: "Актуально", pl: "Aktualne", nl: "Bijgewerkt").into()));
+                    rows.push(Row::Info(label.into(), t!("Актуально", "Up to date", ar: "محدّث", ja: "最新です", pt: "Atualizado", zh: "已是最新", es: "Al día", de: "Aktuell", fr: "À jour", tr: "Güncel", tw: "已是最新", ko: "최신", uk: "Актуально", pl: "Aktualne", nl: "Up-to-date").into()));
                 }
             }
         }

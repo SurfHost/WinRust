@@ -129,12 +129,12 @@ pub(super) unsafe fn start(hw: HWND) {
         return;
     }
     if area.w() < 32 || area.h() < 64 || !Stitch::fits(area.w() as usize, area.h() as usize) {
-        hint(hw, t!("Измените размер области прокрутки", "Resize the scrolling capture area", ar: "تغيير حجم منطقة لقطة التمرير", zh: "请调整长截屏选区大小", tw: "請調整長截圖選取範圍", ja: "スクロール領域の大きさを変更してください", pt: "Redimensione a área da captura", cs: "Změňte velikost oblasti snímku", es: "Ajusta el área de captura", de: "Aufnahmebereich anpassen", fr: "Ajustez la zone de capture", tr: "Yakalama alanını boyutlandırın", ko: "스크롤 캡처 영역 크기를 조정하세요", pl: "Zmień rozmiar obszaru przewijanego zrzutu", nl: "Wijzig de grootte van het gebied voor schuivende opname"));
+        hint(hw, t!("Измените размер области прокрутки", "Resize the scrolling capture area", ar: "تغيير حجم منطقة لقطة التمرير", zh: "请调整长截屏选区大小", tw: "請調整長截圖選取範圍", ja: "スクロール領域の大きさを変更してください", pt: "Redimensione a área da captura", cs: "Změňte velikost oblasti snímku", es: "Ajusta el área de captura", de: "Aufnahmebereich anpassen", fr: "Ajustez la zone de capture", tr: "Yakalama alanını boyutlandırın", ko: "스크롤 캡처 영역 크기를 조정하세요", pl: "Zmień rozmiar obszaru przewijanego zrzutu", nl: "Wijzig de grootte van het schuifgebied"));
         return;
     }
     let rect = area.offset(vx, vy);
     let Some(view) = View::new(rect) else {
-        hint(hw, t!("Не удалось создать длинный снимок", "Could not create scrolling capture", ar: "تعذّر إنشاء لقطة تمرير", zh: "无法创建长截屏画布", tw: "無法建立長截圖畫布", ja: "スクロール画像を作成できません", pt: "Não foi possível criar a captura", cs: "Nelze vytvořit dlouhý snímek", es: "No se pudo crear la captura larga", de: "Scrollaufnahme konnte nicht erstellt werden", fr: "Création de la capture impossible", tr: "Uzun görüntü oluşturulamadı", ko: "스크롤 캡처를 만들 수 없습니다", pl: "Nie udało się utworzyć przewijanego zrzutu", nl: "Kan geen schuivende opname maken"));
+        hint(hw, t!("Не удалось создать длинный снимок", "Could not create scrolling capture", ar: "تعذّر إنشاء لقطة تمرير", zh: "无法创建长截屏画布", tw: "無法建立長截圖畫布", ja: "スクロール画像を作成できません", pt: "Não foi possível criar a captura", cs: "Nelze vytvořit dlouhý snímek", es: "No se pudo crear la captura larga", de: "Scrollaufnahme konnte nicht erstellt werden", fr: "Création de la capture impossible", tr: "Uzun görüntü oluşturulamadı", ko: "스크롤 캡처를 만들 수 없습니다", pl: "Nie udało się utworzyć przewijanego zrzutu", nl: "Kan geen schuivende schermafbeelding maken"));
         return;
     };
     let panel = layout(area, bounds, scale);
@@ -182,7 +182,7 @@ impl Session {
         }
         let pt = center(self.view.rect);
         let Some(target) = self.target(pt).filter(|t|*t != hw) else {
-            self.set_phase(hw, Phase::Export, t!("Окно сменилось", "New window", ar: "نافذة جديدة", zh: "目标已切换", tw: "目標已切換", ja: "別のウィンドウ", pt: "Outra janela", cs: "Jiné okno", es: "Otra ventana", de: "Fensterwechsel", fr: "Autre fenêtre", tr: "Pencere değişti", ko: "대상 변경", pl: "Zmieniono okno", nl: "Venster gewijzigd"));
+            self.set_phase(hw, Phase::Export, t!("Окно сменилось", "New window", ar: "نافذة جديدة", zh: "目标已切换", tw: "目標已切換", ja: "別のウィンドウ", pt: "Outra janela", cs: "Jiné okno", es: "Otra ventana", de: "Fensterwechsel", fr: "Autre fenêtre", tr: "Pencere değişti", ko: "대상 변경", pl: "Zmieniono okno", nl: "Ander venster"));
             return;
         };
         let first = self.image.frames == 0;
@@ -220,7 +220,7 @@ impl Session {
                 return;
             }
             None => {
-                self.set_phase(hw, Phase::Export, t!("Сбой захвата", "Capture failed", ar: "فشل الالتقاط", zh: "抓取失败", tw: "擷取失敗", ja: "取得失敗", pt: "Falha", cs: "Chyba snímku", es: "Error", de: "Fehler", fr: "Échec", tr: "Hata", ko: "캡처 실패", pl: "Błąd przechwytywania", nl: "Opname mislukt"));
+                self.set_phase(hw, Phase::Export, t!("Сбой захвата", "Capture failed", ar: "فشل الالتقاط", zh: "抓取失败", tw: "擷取失敗", ja: "取得失敗", pt: "Falha", cs: "Chyba snímku", es: "Error", de: "Fehler", fr: "Échec", tr: "Hata", ko: "캡처 실패", pl: "Błąd przechwytywania", nl: "Schermafbeelding mislukt"));
                 return;
             }
         }

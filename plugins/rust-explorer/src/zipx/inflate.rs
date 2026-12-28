@@ -176,7 +176,7 @@ pub fn inflate<R: Read, W: Write>(r: R, w: &mut W, progress: &mut dyn FnMut(u64)
                 b.take(b.n % 8)?;
                 let len = b.bits(16)? as usize;
                 if b.bits(16)? as usize != !len & 0xFFFF {
-                    return Err(bad(winrust_common::t!("Неверная длина несжатого блока", "stored block length", ar: "طول الكتلة المخزنة", zh: "未压缩数据块长度错误", tw: "未壓縮資料區塊長度錯誤", ja: "非圧縮ブロック長が不正です", pt: "Tamanho incorreto do bloco sem compressão", cs: "Chybná délka nekomprimovaného bloku", es: "Longitud incorrecta del bloque sin comprimir", de: "Falsche Länge des unkomprimierten Blocks", fr: "Longueur du bloc non compressé invalide", tr: "Sıkıştırılmamış blok uzunluğu hatalı", ko: "비압축 블록 길이 오류", uk: "Хибна довжина нестисненого блока", pl: "długość nieskompresowanego bloku", nl: "lengte van opgeslagen blok")));
+                    return Err(bad(winrust_common::t!("Неверная длина несжатого блока", "stored block length", ar: "طول الكتلة المخزنة", zh: "未压缩数据块长度错误", tw: "未壓縮資料區塊長度錯誤", ja: "非圧縮ブロック長が不正です", pt: "Tamanho incorreto do bloco sem compressão", cs: "Chybná délka nekomprimovaného bloku", es: "Longitud incorrecta del bloque sin comprimir", de: "Falsche Länge des unkomprimierten Blocks", fr: "Longueur du bloc non compressé invalide", tr: "Sıkıştırılmamış blok uzunluğu hatalı", ko: "비압축 블록 길이 오류", uk: "Хибна довжина нестисненого блока", pl: "długość nieskompresowanego bloku", nl: "ongeldige lengte van ongecomprimeerd blok")));
                 }
                 b.bytes(len, &mut out)?;
                 if out.len() >= FLUSH_AT {

@@ -8,7 +8,7 @@ impl Drop for Search {
 
 pub(super) fn local_search_note(q: &str, cut: bool, flipped: bool) -> String {
     let mut more = if flipped {
-        tf!(" для «{}»", " for \u{201C}{}\u{201D}", ar: " لـ“{}”", ja: "「{}」として", pt: " para \u{201C}{}\u{201D}", zh: "（按「{}」）", es: " para «{}»", de: " für „{}“", fr: " pour « {} »", tr: "  “{}” için", tw: "（依「{}」）", uk: " для «{}»", pl: " dla „{}”", nl: " naar \u{201C}{}\u{201D}", flip_layout(q))
+        tf!(" для «{}»", " for \u{201C}{}\u{201D}", ar: " لـ“{}”", ja: "「{}」として", pt: " para \u{201C}{}\u{201D}", zh: "（按「{}」）", es: " para «{}»", de: " für „{}“", fr: " pour « {} »", tr: "  “{}” için", tw: "（依「{}」）", uk: " для «{}»", pl: " dla „{}”", nl: " voor \u{201C}{}\u{201D}", flip_layout(q))
     } else {
         String::new()
     };

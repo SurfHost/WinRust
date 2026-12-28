@@ -111,7 +111,7 @@ pub(super) fn summary() -> String {
         let shown = ITEMS.with_borrow(|s| s.len());
         if shown != v.len() { return tf!("Найдено: {} из {}", "{} of {} items", ar: "{} من {} عنصر", ja: "{} / {} 個の項目", pt: "{} de {} itens", zh: "{} / {} 个项目", es: "{} de {} elementos", de: "{} von {} Elementen", fr: "{} sur {} éléments", tr: "{} / {} öğe", tw: "{} / {} 個項目", uk: "Знайдено: {} із {}", pl: "Elementy: {} z {}", nl: "{} van {} items", shown, v.len()); }
         let total: u64 = v.iter().map(|i| i.size).sum();
-        tf!("Объектов: {} · {}", "{} items · {}", ar: "{} عنصر · {}", ja: "{} 個の項目 · {}", pt: "{} itens · {}", zh: "{} 个项目 · {}", es: "{} elementos · {}", de: "{} Elemente · {}", fr: "{} éléments · {}", tr: "{} öğe · {}", tw: "{} 個項目 · {}", uk: "Елементів: {} · {}", pl: "Elementy: {} · {}", nl: "{} items · {}", v.len(), size_text(total))
+        tf!("Объектов: {} · {}", "{} items · {}", ar: "{} عنصر · {}", ja: "{} 個の項目 · {}", pt: "{} itens · {}", zh: "{} 个项目 · {}", es: "{} elementos · {}", de: "{} Elemente · {}", fr: "{} éléments · {}", tr: "{} öğe · {}", tw: "{} 個項目 · {}", uk: "Елементів: {} · {}", pl: "Elementy: {} · {}", nl: "Items: {} · {}", v.len(), size_text(total))
     })
 }
 

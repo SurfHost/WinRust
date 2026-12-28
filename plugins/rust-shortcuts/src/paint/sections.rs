@@ -138,7 +138,7 @@ pub(super) unsafe fn draw_header(mem: HDC, a: &App, t: &Theme, items: &[Item], c
         let rfill = if a.armed_reset { t.bad } else if a.hover == Some(Hit::ResetScope) { t.hover } else { t.card };
         shape(mem, rr_btn, if a.armed_reset { t.bad } else { t.sep }, rd(10));
         shape(mem, RECT { left: rr_btn.left + 1, top: rr_btn.top + 1, right: rr_btn.right - 1, bottom: rr_btn.bottom - 1 }, rfill, rd(9));
-        let rlbl = if a.armed_reset { t!("Нажмите ещё раз", "Click again", ar: "انقر مرة أخرى", ja: "もう一度クリック", pt: "Clique novamente", zh: "再次点击确认", es: "Haz clic de nuevo", tw: "再按一下確認", uk: "Натисніть ще раз", fr: "Cliquez à nouveau", de: "Erneut klicken", tr: "Tekrar tıkla", pl: "Kliknij ponownie", nl: "Klik nogmaals") } else { t!("Сбросить всё", "Reset defaults", ar: "إعادة تعيين الافتراضيات", ja: "既定に戻す", pt: "Restaurar padrão", zh: "恢复默认", es: "Restablecer", tw: "重設為預設值", uk: "Скинути все", fr: "Réinitialiser", de: "Zurücksetzen", tr: "Varsayılana dön", pl: "Przywróć domyślne", nl: "Standaardwaarden herstellen") };
+        let rlbl = if a.armed_reset { t!("Нажмите ещё раз", "Click again", ar: "انقر مرة أخرى", ja: "もう一度クリック", pt: "Clique novamente", zh: "再次点击确认", es: "Haz clic de nuevo", tw: "再按一下確認", uk: "Натисніть ще раз", fr: "Cliquez à nouveau", de: "Erneut klicken", tr: "Tekrar tıkla", pl: "Kliknij ponownie", nl: "Klik nogmaals") } else { t!("Сбросить всё", "Reset defaults", ar: "إعادة تعيين الافتراضيات", ja: "既定に戻す", pt: "Restaurar padrão", zh: "恢复默认", es: "Restablecer", tw: "重設為預設值", uk: "Скинути все", fr: "Réinitialiser", de: "Zurücksetzen", tr: "Varsayılana dön", pl: "Przywróć domyślne", nl: "Standaard herstellen") };
         text(mem, f_bold, rlbl, rr_btn, if a.armed_reset { 0x00FFFFFF } else { t.fg }, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
 }
@@ -196,7 +196,7 @@ pub(super) unsafe fn draw_list(mem: HDC, a: &App, t: &Theme, on_accent: u32, ite
 
                         shape(mem, db, if a.hover == Some(Hit::RecDisable) { t.bad } else { t.sep }, rd(8));
                         shape(mem, RECT { left: db.left + 1, top: db.top + 1, right: db.right - 1, bottom: db.bottom - 1 }, t.card, rd(7));
-                        text(mem, f_sm, t!("Откл.", "Disable", ar: "تعطيل", ja: "無効", pt: "Desativar", zh: "禁用", es: "Desactivar", tw: "停用", uk: "Вимк.", fr: "Désactiver", de: "Aus", tr: "Kapat", pl: "Wył.", nl: "Uitschakelen"), db, t.fg, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                        text(mem, f_sm, t!("Откл.", "Disable", ar: "تعطيل", ja: "無効", pt: "Desativar", zh: "禁用", es: "Desactivar", tw: "停用", uk: "Вимк.", fr: "Désactiver", de: "Aus", tr: "Kapat", pl: "Wył.", nl: "Uitzetten"), db, t.fg, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
                         shape(mem, cb, if a.hover == Some(Hit::RecCancel) { t.accent } else { t.sep }, rd(8));
                         shape(mem, RECT { left: cb.left + 1, top: cb.top + 1, right: cb.right - 1, bottom: cb.bottom - 1 }, t.card, rd(7));
@@ -204,7 +204,7 @@ pub(super) unsafe fn draw_list(mem: HDC, a: &App, t: &Theme, on_accent: u32, ite
 
                         let mods = a.rec_mods | if a.rec_win { sc::MOD_WIN } else { 0 };
                         let preview = if mods == 0 {
-                            t!("Нажмите клавишу…", "Press shortcut…", ar: "اضغط الاختصار…", ja: "キーを押す…", pt: "Pressione a tecla…", zh: "按下快捷键…", es: "Pulsa el atajo…", tw: "請按下按鍵…", uk: "Натисніть клавішу…", fr: "Appuyez sur les touches…", de: "Tasten drücken…", tr: "Tuşlara basın…", pl: "Naciśnij skrót…", nl: "Druk op sneltoets…").to_string()
+                            t!("Нажмите клавишу…", "Press shortcut…", ar: "اضغط الاختصار…", ja: "キーを押す…", pt: "Pressione a tecla…", zh: "按下快捷键…", es: "Pulsa el atajo…", tw: "請按下按鍵…", uk: "Натисніть клавішу…", fr: "Appuyez sur les touches…", de: "Tasten drücken…", tr: "Tuşlara basın…", pl: "Naciśnij skrót…", nl: "Druk op de toetsen…").to_string()
                         } else {
                             let mut parts = vec![];
                             for (m, n) in [(sc::MOD_WIN, "Win"), (sc::MOD_CONTROL, "Ctrl"), (sc::MOD_ALT, "Alt"), (sc::MOD_SHIFT, "Shift")] {

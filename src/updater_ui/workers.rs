@@ -53,7 +53,7 @@ pub(super) fn spawn_check(hwnd: HWND, st: Arc<Mutex<State>>) {
             Ok(None) => {
                 s.has_error = false;
                 s.latest = None;
-                s.status = t!("Установлена последняя версия", "Everything is up to date", ar: "كل شيء محدّث", ja: "最新バージョンです", pt: "Tudo atualizado", zh: "已是最新版本", es: "Todo está actualizado", de: "Alles auf dem neuesten Stand", fr: "Tout est à jour", tr: "Her şey güncel", tw: "已是最新版本", ko: "최신 버전입니다", uk: "Усе оновлено до останньої версії", pl: "Wszystko jest aktualne", nl: "Alles is bijgewerkt").into();
+                s.status = t!("Установлена последняя версия", "Everything is up to date", ar: "كل شيء محدّث", ja: "最新バージョンです", pt: "Tudo atualizado", zh: "已是最新版本", es: "Todo está actualizado", de: "Alles auf dem neuesten Stand", fr: "Tout est à jour", tr: "Her şey güncel", tw: "已是最新版本", ko: "최신 버전입니다", uk: "Усе оновлено до останньої версії", pl: "Wszystko jest aktualne", nl: "Alles is up-to-date").into();
             }
             Err(e) => {
                 s.has_error = true;

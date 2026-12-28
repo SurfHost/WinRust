@@ -83,7 +83,7 @@ pub(super) fn show_values() {
         v.insert(0, (String::new(), UNSET, vec![])); // every key has a default value, set or not
     }
     for (name, ty, data) in &v {
-        let shown = if *ty == UNSET { t!("(значение не присвоено)", "(value not set)", ar: "(لم يتم تعيين القيمة)", ja: "(値の設定なし)", pt: "(valor não definido)", zh: "(数值未设置)", es: "(valor no establecido)", de: "(Wert nicht festgelegt)", fr: "(valeur non définie)", tr: "(değer atanmamış)", tw: "(值未設定)", uk: "(значення не встановлено)", pl: "(wartość nieustawiona)", nl: "(waarde niet ingesteld)").to_string() } else { listed(*ty, data) };
+        let shown = if *ty == UNSET { t!("(значение не присвоено)", "(value not set)", ar: "(لم يتم تعيين القيمة)", ja: "(値の設定なし)", pt: "(valor não definido)", zh: "(数值未设置)", es: "(valor no establecido)", de: "(Wert nicht festgelegt)", fr: "(valeur non définie)", tr: "(değer atanmamış)", tw: "(值未設定)", uk: "(значення не встановлено)", pl: "(wartość nieustawiona)", nl: "(geen waarde ingesteld)").to_string() } else { listed(*ty, data) };
         row(list_h(), &[if name.is_empty() { t!("(по умолчанию)", "(Default)", ar: "(افتراضي)", tw: "(預設值)", uk: "(за замовчуванням)", es: "(Predeterminado)", fr: "(par défaut)", de: "(Standard)", tr: "(Varsayılan)", pl: "(Domyślna)", nl: "(Standaard)") } else { name }, kind(*ty), &shown]);
     }
     SHOWN.set(v);

@@ -83,7 +83,7 @@ pub(crate) unsafe fn bg_menu(h: HWND, i: usize, at: POINT) {
             75 => t!("小图标", "Small icons", ja: "小アイコン", pt: "Ícones pequenos", zh: "小图标", es: "Iconos pequeños", de: "Kleine Symbole", fr: "Petites icônes", tr: "Küçük simgeler", tw: "小圖示", ko: "작은 아이콘", pl: "Małe ikony", nl: "Kleine pictogrammen"),
             85 => t!("紧凑", "Compact", ja: "コンパクト", pt: "Compacto", zh: "紧凑", es: "Compacto", de: "Kompakt", fr: "Compact", tr: "Kompakt", tw: "緊密", ko: "컴팩트", pl: "Kompaktowy", nl: "Compact"),
             125 => t!("大图标", "Large icons", ja: "大きいアイコン", pt: "Ícones grandes", zh: "大图标", es: "Iconos grandes", de: "Große Symbole", fr: "Grandes icônes", tr: "Büyük simgeler", tw: "大圖示", ko: "큰 아이콘", pl: "Duże ikony", nl: "Grote pictogrammen"),
-            _ => t!("中图标", "Medium icons", ja: "中アイコン", pt: "Ícones médios", zh: "中图标", es: "Iconos medianos", de: "Mittlere Symbole", fr: "Icônes moyennes", tr: "Orta simgeler", tw: "中圖示", ko: "중간 아이콘", pl: "Średnie ikony", nl: "Middelgrote pictogrammen"),
+            _ => t!("中图标", "Medium icons", ja: "中アイコン", pt: "Ícones médios", zh: "中图标", es: "Iconos medianos", de: "Mittlere Symbole", fr: "Icônes moyennes", tr: "Orta simgeler", tw: "中圖示", ko: "중간 아이콘", pl: "Średnie ikony", nl: "Normale pictogrammen"),
         };
         menu::item(sizes, id, "\u{E740}", label, preset == cur_scale);
     }
